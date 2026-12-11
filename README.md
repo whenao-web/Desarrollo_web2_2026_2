@@ -1,1 +1,106 @@
-# Desarrollo_web2_2026_2
+# Red social UTAP · Desarrollo Web II (2026-2)
+
+Proyecto integrador de **Desarrollo Web II** en la UTAP. Docente: **William Henao**.
+
+Es una red social universitaria. Cada grupo construye un módulo y todos los módulos corren en un solo servidor Express:
+
+| Módulo | Dirección | Viene de | Estado |
+| --- | --- | --- | --- |
+| Login | `/login/` | zip `Login-Servidor` | Solo la página: falta `/api/auth` |
+| Chat | `/chat/` | repositorio `chat-utap` | Funciona (tiempo real, base de datos) |
+| Empleos | `/empleos/` y `/api/empleos` | zip `Servidor` | Funciona, con un error pendiente |
+| Publicaciones | `/publicaciones` | zip `publicaciones` | Funciona (vistas EJS), falta API JSON |
+| Carreras | `/api/carreras` | repositorio `CARRERAS` | Funciona (API JSON) |
+
+Los integrantes de cada grupo están en [docs/grupos.md](docs/grupos.md).
+
+## Cómo correrlo
+
+Requisitos: Node.js 20.11 o superior, Git y VS Code.
+
+```bash
+git clone https://github.com/<su-usuario>/Desarrollo_web2_2026_2.git
+cd Desarrollo_web2_2026_2
+npm install
+cp .env.example .env      # en PowerShell: Copy-Item .env.example .env
+npm run dev
+```
+
+Abrir <http://localhost:3000>. La página de inicio tiene un enlace a cada módulo.
+
+- La base de datos es un archivo local (`datos/utap.db`) que se crea solo: no hace falta crear cuentas.
+- La primera vez, el chat carga un directorio de estudiantes **ficticios**. Para entrar al chat se usa `ana.gomez@utap.test`, y en otra pestaña `carlos.perez@utap.test`.
+- `npm test` corre las pruebas.
+- Para importar ofertas reales en empleos hay que poner una clave propia de Jooble en `JOOBLE_API_KEY`, dentro de `.env`.
+
+## Estructura
+
+```
+src/
+  server.js            arranque: servidor HTTP + socket.io
+  app.js               la app Express: aquí se monta cada módulo (una línea por módulo)
+  config.js            lee el .env (única fuente de configuración)
+  db.js                la conexión a la base de datos (libSQL / Turso)
+  compartido/
+    ErrorHttp.js       error con código HTTP: throw new ErrorHttp(404, 'No existe')
+    errores.js         404 y manejador de errores central
+    esperar.js         simula la demora de una base de datos
+  modulos/
+    carreras/          grupo de Carreras
+    chat/              grupo de Chat (módulos ES: import/export)
+    empleos/           grupo de Empleos
+    login/             grupo de Login
+    publicaciones/     grupo de Publicaciones
+public/index.html      página de inicio con los enlaces
+scripts/seed-chat.mjs  importa un directorio de estudiantes al chat
+talleres/              talleres del curso
+.vscode/               snippets para codificar más rápido
+```
+
+## Reglas para trabajar en el repositorio
+
+1. Cada grupo trabaja **solo dentro de su carpeta** `src/modulos/<su-modulo>`. Fuera de ella solo se toca una línea de `src/app.js` para montar el módulo.
+2. Se trabaja en un **fork**, en una rama `modulo/<nombre>`, y se entrega con un **pull request** a este repositorio. Solo se integra lo que llega por pull request.
+3. Cada integrante hace sus propios commits, con mensajes claros (`feat:`, `fix:`, `docs:`, `refactor:`).
+4. Nunca se suben `.env`, `node_modules`, claves ni datos reales de personas. Los ejemplos usan datos ficticios.
+5. Para errores se usa `ErrorHttp` y se deja que Express 5 los lleve al manejador central: no se escribe `res.status(404)` a mano en cada ruta.
+
+### Cómo se agrega un módulo nuevo
+
+```js
+// src/modulos/eventos/index.js  (snippet: utap-modulo)
+const express = require('express');
+const controlador = require('./eventos.controlador');
+
+const router = express.Router();
+router.get('/', controlador.listar);
+module.exports = router;
+
+// src/app.js  (snippet: utap-montar)
+app.use('/api/eventos', require('./modulos/eventos'));
+```
+
+## Snippets de VS Code
+
+El archivo `.vscode/utap.code-snippets` se activa solo al abrir la carpeta en VS Code. En un archivo `.js` se escribe el prefijo y se presiona `Tab`:
+
+| Prefijo | Qué escribe |
+| --- | --- |
+| `utap-modulo` | `index.js` de un módulo con sus cinco rutas |
+| `utap-montar` | la línea para montar el módulo en `app.js` |
+| `utap-controlador` | controlador completo con `async/await` y `ErrorHttp` |
+| `utap-async` | una función de controlador `async` |
+| `utap-error` / `utap-error-import` | `throw new ErrorHttp(...)` y su `require` |
+| `utap-buscar` | buscar por id o lanzar 404 |
+| `utap-repo-memoria` | repositorio `async` en memoria |
+| `utap-repo-sql` | repositorio con la base de datos (`src/db.js`) |
+| `utap-validar` | middleware de validación que responde 400 con detalles |
+| `utap-json` | leer y guardar un archivo JSON con `fs/promises` |
+| `utap-fetch` | petición `fetch` con `async/await` desde el navegador |
+| `utap-clave` | cifrar y comparar contraseñas con `scrypt` |
+| `utap-test` | prueba con `node:test` y el patrón AAA |
+| `utap-socket` | evento de socket.io que responde al cliente |
+
+## Talleres
+
+- [Taller: integración y asincronía por módulo](talleres/taller-integracion.md)
