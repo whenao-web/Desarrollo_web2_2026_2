@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UTAP • Iniciar sesión</title>
+    <link rel="stylesheet" href="/login/css/login.css" />
+  </head>
+  <body>
+    <main class="login-layout">
+      <!-- Panel izquierdo (Escritorio) -->
+      <section class="hero-panel" aria-label="Bienvenida UTAP">
+        <header class="brand-header">
+          <img src="/login/assets/logo.png" alt="Logo UTAP" class="brand-logo" />
+          <span class="brand-name">UTAP</span>
+        </header>
+
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Conecta con tu vida universitaria en
+            <span class="accent">UTAP</span>.
+          </h1>
+
+          <div class="hero-showcase">
+            <img
+              src="/login/assets/students.jpg"
+              alt="Estudiantes universitarios de la UTAP"
+            />
+            <div class="hero-badge">
+              <span>Portal Académico Estudiantil</span>
+              <span>2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel derecho (Formulario de Login) -->
+      <section class="form-panel" aria-label="Formulario de inicio de sesión">
+        <div class="form-container">
+          <div class="mobile-brand">
+            <img src="/login/assets/logo.png" alt="Logo UTAP" />
+          </div>
+
+          <h2 class="form-title">Iniciar sesión en UTAP</h2>
+
+          <form id="loginForm" class="login-form" novalidate>
+            <div class="input-group">
+              <input
+                type="text"
+                id="username"
+                name="username"
+                class="input-field"
+                placeholder="Correo institucional, usuario o código"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="input-field"
+                placeholder="Contraseña"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                id="togglePassword"
+                class="toggle-password"
+                aria-label="Mostrar u ocultar contraseña"
+              >
+                Mostrar
+              </button>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+
+            <div id="formFeedback" class="form-feedback" role="status"></div>
+          </form>
+
+          <a href="#" id="forgotLink" class="forgot-link">
+            ¿Has olvidado la contraseña?
+          </a>
+
+          <div class="divider">o</div>
+
+          <button type="button" id="createAccountBtn" class="btn btn-outline">
+            Crear una cuenta
+          </button>
+
+          <p class="footer-note">UTAP • Programación Orientada a Objetos</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const loginForm = document.getElementById("loginForm");
+      const passwordInput = document.getElementById("password");
+      const togglePasswordBtn = document.getElementById("togglePassword");
+      const feedback = document.getElementById("formFeedback");
+
+      togglePasswordBtn.addEventListener("click", () => {
+        const isPassword = passwordInput.type === "password";
+        passwordInput.type = isPassword ? "text" : "password";
+        togglePasswordBtn.textContent = isPassword ? "Ocultar" : "Mostrar";
+      });
+
+      function showFeedback(message) {
+        feedback.textContent = message;
+        feedback.classList.add("visible");
+      }
+
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const user = document.getElementById("username").value.trim();
+        const pass = passwordInput.value.trim();
+
+        if (!user || !pass) {
+          showFeedback("Por favor completa tu usuario y contraseña.");
+          return;
+        }
+
+        showFeedback(
+          `Vista previa lista para "${user}". (Conexión a base de datos pendiente)`
+        );
+      });
+
+      document.getElementById("forgotLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        showFeedback("Recuperación de contraseña disponible próximamente.");
+      });
+
+      document
+        .getElementById("createAccountBtn")
+        .addEventListener("click", () => {
+          showFeedback("Registro de cuentas disponible próximamente.");
+        });
+    </script>
+  </body>
+</html>
