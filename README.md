@@ -60,7 +60,6 @@ public/                el front "Campus UTAP"
   css/campus.css       estilos de todas las páginas
   js/campus.js         barra, pie y pedir(): el fetch a la API
 scripts/seed-chat.mjs  importa un directorio de estudiantes al chat
-talleres/              talleres del curso
 .vscode/               snippets para codificar más rápido
 ```
 
@@ -124,8 +123,6 @@ El archivo `.vscode/utap.code-snippets` se activa solo al abrir la carpeta en VS
 | `utap-test` | prueba con `node:test` y el patrón AAA |
 | `utap-socket` | evento de socket.io que responde al cliente |
 
-El [paso a paso del módulo en vivo](docs/live-coding.md) muestra cómo armar un módulo completo con estos snippets y pasarlo a la base de datos.
+## Talleres y material de clase
 
-## Talleres
-
-- [Taller: la red social UTAP con base de datos](talleres/taller-base-de-datos.md) · [en PDF](docs/taller/taller-base-de-datos.pdf)
+Las diapositivas, los talleres y los paso a paso los entrega el docente en cada clase. No se guardan en este repositorio: aquí solo va el código de la red social.
