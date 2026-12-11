@@ -1,0 +1,190 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #f0f2f5;
+  color: #1f2933;
+}
+
+header {
+  background: #1e3a5f;
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.3rem;
+}
+
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+nav a.activo {
+  color: #fff;
+  font-weight: bold;
+  border-bottom: 2px solid #fff;
+}
+
+main {
+  max-width: 700px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.titulo-seccion {
+  margin-bottom: 14px;
+}
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filtros input,
+.filtros select {
+  padding: 10px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+}
+
+.filtros input {
+  flex: 1;
+}
+
+button {
+  padding: 9px 16px;
+  background: #1e3a5f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2c5282;
+}
+
+/* Las ofertas se ven como publicaciones de una red social */
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tarjeta {
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+}
+
+.tarjeta h3 {
+  margin: 8px 0 4px;
+}
+
+.tarjeta p {
+  margin-top: 6px;
+}
+
+.empresa {
+  color: #52606d;
+  font-size: .9rem;
+}
+
+.meta {
+  font-size: .9rem;
+  color: #52606d;
+}
+
+.salario {
+  color: #2f855a;
+  font-weight: bold;
+}
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.pie small {
+  color: #7b8794;
+}
+
+.etiqueta {
+  font-size: .75rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  fontweight: bold;
+}
+
+.practica {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.empleo {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.monitoria {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.pasantia {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+dialog {
+  border: none;
+  border-radius: 10px;
+  padding: 22px;
+  width: 360px;
+  margin: auto;
+}
+
+dialog::backdrop {
+  background: rgba(0,0,0,.4);
+}
+
+dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+dialog input {
+  padding: 9px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+#cancelar {
+  background: #9aa5b1;
+}
+
+#mensaje {
+  font-size: .9rem;
+  color: #1e3a5f;
+}

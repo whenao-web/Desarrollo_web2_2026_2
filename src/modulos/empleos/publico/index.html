@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empleos | Red Universitaria</title>
+  <link rel="stylesheet" href="/empleos/css/styles.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Red Universitaria</h1>
+
+    <nav>
+      <a class="activo" href="/empleos/">Empleos</a>
+      <a href="/publicaciones">Publicaciones</a>
+      <a href="/chat/">Chat</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <h2 class="titulo-seccion">Ofertas de empleo y prácticas</h2>
+
+    <section class="filtros">
+      <input id="q" type="text" placeholder="Buscar (ej: web, soporte)">
+
+      <select id="tipo">
+        <option value="">Todos los tipos</option>
+        <option value="practica">Prácticas</option>
+        <option value="empleo">Empleos</option>
+        <option value="monitoria">Monitorías</option>
+        <option value="pasantia">Pasantías</option>
+      </select>
+
+      <button id="buscar">Buscar</button>
+      <button id="importar">Traer ofertas externas</button>
+    </section>
+
+    <section id="lista" class="lista"></section>
+
+  </main>
+
+  <!-- Formulario de postulación (se muestra al dar clic en "Postularme") -->
+  <dialog id="modal">
+
+    <form id="form-postulacion" method="dialog">
+
+      <h3 id="modal-titulo">Postularme</h3>
+
+      <input id="nombre" placeholder="Nombre completo" required>
+
+      <input id="correo" type="email" placeholder="Correo institucional" required>
+
+      <input id="programa" placeholder="Programa (ej: Ingeniería de Software)">
+
+      <p id="mensaje"></p>
+
+      <div class="acciones">
+        <button type="button" id="cancelar">Cancelar</button>
+        <button type="submit">Enviar</button>
+      </div>
+
+    </form>
+
+  </dialog>
+
+  <script>
+
+    const etiquetas = {
+      practica: "Práctica",
+      empleo: "Empleo",
+      monitoria: "Monitoría",
+      pasantia: "Pasantía"
+    };
+
+    let ofertaActual = null;
+
+    // Pide las ofertas a nuestra API y las pinta como publicaciones
+    async function cargarEmpleos() {
+
+      const params = new URLSearchParams();
+
+      const q = document.getElementById("q").value.trim();
+      const tipo = document.getElementById("tipo").value;
+
+      if (q) params.set("q", q);
+      if (tipo) params.set("tipo", tipo);
+
+      const datos = await (await fetch(`/api/empleos?${params}`)).json();
+
+      const lista = document.getElementById("lista");
+
+      if (datos.total === 0) {
+        lista.innerHTML = "<p>No hay ofertas con esos filtros.</p>";
+        return;
+      }
+
+      lista.innerHTML = datos.empleos.map((e) => `
+        <article class="tarjeta">
+
+          <span class="etiqueta ${e.tipo}">
+            ${etiquetas[e.tipo] || e.tipo}
+          </span>
+
+          <h3>${e.titulo}</h3>
+
+          <p class="empresa">
+            ${e.empresa} · ${e.ciudad} · ${e.modalidad}
+          </p>
+
+          <p>${e.descripcion}</p>
+
+          <p class="meta">
+            Programa: ${e.programa}
+            ${e.url ? `· <a href="${e.url}" target="_blank" rel="noopener">Ver oferta original</a>` : ""}
+          </p>
+
+          <p class="salario">
+            ${e.salario ? "$" + e.salario.toLocaleString("es-CO") : "A convenir"}
+          </p>
+
+          <div class="pie">
+
+            <small>
+              ${e.fechaPublicacion} · ${e.totalPostulaciones} postulados
+            </small>
+
+            <button onclick="abrirModal(${e.id}, '${e.titulo.replace(/'/g, "\\'")}')">
+              Postularme
+            </button>
+
+          </div>
+
+        </article>
+      `).join("");
+
+    }
+
+    function abrirModal(id, titulo) {
+
+      ofertaActual = id;
+
+      document.getElementById("modal-titulo").textContent = `Postularme: ${titulo}`;
+
+      document.getElementById("mensaje").textContent = "";
+
+      document.getElementById("modal").showModal();
+
+    }
+
+    // Envía la postulación a la API con POST
+    document.getElementById("form-postulacion").addEventListener("submit", async (ev) => {
+
+      ev.preventDefault();
+
+      const cuerpo = {
+        nombre: document.getElementById("nombre").value,
+        correo: document.getElementById("correo").value,
+        programa: document.getElementById("programa").value,
+      };
+
+      const resp = await fetch(`/api/empleos/${ofertaActual}/postulaciones`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(cuerpo),
+      });
+
+      const datos = await resp.json();
+
+      document.getElementById("mensaje").textContent =
+        datos.mensaje || datos.error || datos.errores?.join(", ");
+
+      if (resp.ok) {
+
+        cargarEmpleos();
+
+        setTimeout(() => document.getElementById("modal").close(), 1000);
+
+      }
+
+    });
+
+    document.getElementById("cancelar").addEventListener(
+      "click",
+      () => document.getElementById("modal").close()
+    );
+
+    document.getElementById("buscar").addEventListener("click", cargarEmpleos);
+
+    // Trae ofertas reales de la API externa y recarga la lista
+    document.getElementById("importar").addEventListener("click", async () => {
+      const boton = document.getElementById("importar");
+      boton.disabled = true;
+      boton.textContent = "Importando...";
+
+      const resp = await fetch("/api/empleos/importar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ q: document.getElementById("q").value.trim() }),
+      });
+      const datos = await resp.json();
+
+      boton.disabled = false;
+      boton.textContent = "Traer ofertas externas";
+      if (!resp.ok) alert(datos.error);
+      cargarEmpleos();
+    });
+
+    cargarEmpleos();
+
+  </script>
+
+</body>
+
+</html>
