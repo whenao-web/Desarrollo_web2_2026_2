@@ -14,7 +14,7 @@ function tarjetaCarrera(c) {
       <h3 style="margin-top:10px">${escapar(c.nombre)}</h3>
       <p>${escapar(c.descripcion || '')}</p>
       <p class="meta">${escapar(c.titulo || '')}${c.snies ? ` · SNIES ${escapar(c.snies)}` : ''}</p>
-      ${/^https?:\/\//.test(c.url || "") ? `<p class="meta"><a href="${escapar(c.url)}" target="_blank" rel="noopener" style="color:var(--verde);font-weight:700">Ver en utap.edu.co →</a></p>` : ''}
+      ${/^https?:\/\//.test(c.url || "") ? `<p class="meta"><a href="${escapar(c.url)}" target="_blank" rel="noopener" style="color:var(--azul);font-weight:700">Ver en utap.edu.co →</a></p>` : ''}
     </article>`;
 }
 
@@ -61,7 +61,7 @@ async function cargarGrupos() {
 
   caja.innerHTML = r.datos.map((g) => `
     <article class="tarjeta">
-      <span class="etiqueta lima">Grupo</span>
+      <span class="etiqueta celeste">Grupo</span>
       <h3 style="margin-top:10px">${escapar(g.nombre)}</h3>
       <p>${escapar(g.descripcion || '')}</p>
     </article>`).join('');
