@@ -1,0 +1,20 @@
+<article class="tarjeta">
+  <div class="cabecera">
+    <div>
+      <span class="autor"><%= publicacion.autor %></span>
+      <span class="rol <%= publicacion.rol.toLowerCase() %>"><%= publicacion.rol %></span>
+      <div class="fecha"><%= new Date(publicacion.fechaCreacion).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' }) %></div>
+    </div>
+    <form class="formulario-eliminar" method="POST" action="/publicaciones/<%= publicacion.id %>/eliminar" data-autor="<%= publicacion.autor %>" hidden>
+      <input type="hidden" name="autor" value="">
+      <button type="submit" class="boton-eliminar" title="Eliminar">🗑️</button>
+    </form>
+  </div>
+
+  <h3 class="titulo"><%= publicacion.titulo %></h3>
+  <p class="texto"><%= publicacion.contenido %></p>
+
+  <% if (publicacion.imagen) { %>
+    <img class="imagen" src="/publicaciones/subidas/<%= publicacion.imagen %>" alt="<%= publicacion.titulo %>">
+  <% } %>
+</article>

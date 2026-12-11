@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noticias Universitarias</title>
+  <link rel="stylesheet" href="/publicaciones/css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <h1>Noticias Universitarias</h1>
+    <div class="usuario">
+      <!-- Usuario simulado: pertenecen al formulario aunque estén aquí -->
+      <input type="text" id="nombreUsuario" name="autor" form="formularioPublicacion" placeholder="Tu nombre">
+      <select id="rolUsuario" name="rol" form="formularioPublicacion">
+        <option>Estudiante</option>
+        <option>Profesor</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="tarjeta tarjeta-nueva">
+      <h2>Publicar una noticia</h2>
+      <form id="formularioPublicacion" action="/publicaciones" method="POST" enctype="multipart/form-data">
+        <input type="text" name="titulo" placeholder="Título" maxlength="120" value="<%= valores.titulo || '' %>" required>
+        <textarea name="contenido" placeholder="¿Qué quieres compartir con la universidad?" rows="4" required><%= valores.contenido || '' %></textarea>
+        <label class="boton-archivo">
+          Agregar imagen
+          <input type="file" name="imagen" id="campoImagen" accept="image/jpeg,image/png,image/webp" hidden>
+        </label>
+        <span id="nombreArchivo"></span>
+        <img id="vistaPrevia" class="vista-previa" alt="" hidden>
+        <% if (error) { %>
+          <p class="mensaje-error"><%= error %></p>
+        <% } %>
+        <button type="submit">Publicar</button>
+      </form>
+    </section>
+
+    <section id="listaNoticias">
+      <% if (publicaciones.length === 0) { %>
+        <p class="sin-noticias">Aún no hay noticias. ¡Sé el primero en publicar!</p>
+      <% } else { %>
+        <% publicaciones.forEach(function (publicacion) { %>
+          <%- include('parciales/tarjeta', { publicacion: publicacion }) %>
+        <% }) %>
+      <% } %>
+    </section>
+  </main>
+
+  <!-- Visor para ver las imágenes en grande -->
+  <dialog id="visorImagen" class="visor-imagen">
+    <button type="button" id="cerrarVisor" class="cerrar-visor" aria-label="Cerrar">✕</button>
+    <img id="imagenAmpliada" alt="">
+  </dialog>
+
+  <script src="/publicaciones/js/cliente.js"></script>
+</body>
+</html>
