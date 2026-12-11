@@ -15,11 +15,13 @@ Los módulos de cada grupo ya están juntos en un solo proyecto: la red social U
 
 ## Antes de empezar (todos)
 
-1. En GitHub, haga **Fork** de `https://github.com/whenao-web/Desarrollo_web2_2026_2`. Un solo integrante crea el fork y agrega a los demás como colaboradores (Settings → Collaborators).
-2. Clone el fork, instale y arranque:
+Todos trabajamos en **un solo repositorio**: `https://github.com/whenao-web/Desarrollo_web2_2026_2`. Cada grupo tiene **su rama** y nadie sube directo a `main`.
+
+1. Envíe su usuario de GitHub al docente para que lo agregue como colaborador. Acepte la invitación que le llega al correo.
+2. Clone el repositorio, instale y arranque:
 
    ```bash
-   git clone https://github.com/<usuario>/Desarrollo_web2_2026_2.git
+   git clone https://github.com/whenao-web/Desarrollo_web2_2026_2.git
    cd Desarrollo_web2_2026_2
    npm install
    cp .env.example .env        # PowerShell: Copy-Item .env.example .env
@@ -27,33 +29,35 @@ Los módulos de cada grupo ya están juntos en un solo proyecto: la red social U
    ```
 
 3. Abra <http://localhost:3000> y entre a **todos** los módulos. Verifique que el suyo funciona igual que antes.
-4. Cree la rama de su grupo: `git checkout -b modulo/<su-modulo>`.
+4. Cámbiese a la rama de su grupo (está en `docs/grupos.md`), por ejemplo `git checkout grupo3-empleos`. Antes de empezar a trabajar cada día, traiga lo último con `git pull`.
 5. Abra la carpeta en VS Code. En cualquier archivo `.js`, escriba `utap-` y verá los snippets del proyecto. La lista está en el README.
 
 **Reglas:**
-- Trabaje solo dentro de `src/modulos/<su-modulo>`.
+- Trabaje solo dentro de la carpeta de su grupo (`src/modulos/...`).
+- Haga commit y `git push` en **su rama**, nunca en `main`.
 - Cada integrante hace sus propios commits.
 - No suba `.env` ni `node_modules`.
 
 ## Parte común (todos los grupos)
 
-1. Complete la fila de su grupo en `docs/grupos.md`: integrantes, repositorio anterior y qué tenían.
+1. Revise la fila de su grupo en `docs/grupos.md` y corrija lo que no esté bien.
 2. Cree `src/modulos/<su-modulo>/README.md` con:
    - Qué hace el módulo.
    - Sus rutas, cada una con verbo, URL y códigos de respuesta.
    - Cómo probarlo.
 
-## Grupo de Carreras · `src/modulos/carreras`
+## Grupo 1 · Carreras y grupos · `src/modulos/carreras`
 
 1. **Repositorio asíncrono.** En `controller/career-memory-repository.js`, convierta los métodos en `async` y simule la demora con `await esperar(50)`. Importe `esperar` con `require('../../../compartido/esperar')`.
 2. **Capa de controlador.** Hoy la lógica está dentro de `routes/careers.js`. Cree `carreras.controlador.js` (snippet `utap-controlador`). Las rutas solo deben llamar al controlador, y cada función del controlador usa `await`.
 3. **ErrorHttp.** Reemplace `error.status = 404` por `throw new ErrorHttp(404, ...)` (snippets `utap-error-import` y `utap-error`). Haga lo mismo con el 400 de `validate-career.js`.
 4. `DELETE /api/carreras/:id` debe responder **204** sin cuerpo.
 5. Ordene los nombres: la carpeta `controller/` en realidad guarda el repositorio. Muévala a `repositories/` o `carreras.repositorio.js`.
+6. **Reto, del plan original del curso:** grupos estudiantiles por carrera, con `GET /api/carreras/grupos`, `POST /api/carreras/grupos` y `POST /api/carreras/grupos/:id/unirse`.
 
 **Cómo comprobar:** `GET /api/carreras` → 200, `GET /api/carreras/99` → 404, `POST` con `{}` → 400, `DELETE` → 204.
 
-## Grupo de Empleos · `src/modulos/empleos`
+## Grupo 3 · Empleos y prácticas · `src/modulos/empleos`
 
 1. **Corregir el error.** `GET /api/empleos/1/postulaciones` se queda cargando y nunca responde. Busque por qué en `routes/empleos.js` y corríjalo: debe responder 200 con la lista de postulaciones, o 404 si la oferta no existe.
 2. **Servicio asíncrono.** Convierta los métodos de `services/EmpleoService.js` en `async`, con `await esperar(50)`, y agregue `await` en cada ruta que los usa.
@@ -62,7 +66,7 @@ Los módulos de cada grupo ya están juntos en un solo proyecto: la red social U
 
 **Cómo comprobar:** `GET /api/empleos/1/postulaciones` responde, `GET /api/empleos/99` → 404, `POST /api/empleos` con `{}` → 400 con la lista de errores, postularse dos veces → 409.
 
-## Grupo de Publicaciones · `src/modulos/publicaciones`
+## Grupo 4 · Noticias y agenda · `src/modulos/publicaciones`
 
 1. **Modelo asíncrono.** `modelos/publicacion.modelo.js` usa `readFileSync` y `writeFileSync`, que bloquean el servidor. Cámbielos por `fs/promises` (snippet `utap-json`), vuelva `async` las funciones del modelo y agregue `await` en el controlador.
 2. **API JSON.** Hoy solo hay vistas con formularios, así que otro módulo o una app no puede usar las publicaciones. Cree un router `api.js` dentro de su módulo con estas rutas:
@@ -73,10 +77,11 @@ Los módulos de cada grupo ya están juntos en un solo proyecto: la red social U
 
    Móntelo en `src/app.js` con `app.use('/api/publicaciones', require('./modulos/publicaciones/api'))`.
 3. Responda los errores con `ErrorHttp` en la API. Las vistas pueden seguir mostrando el mensaje en la página.
+4. **Reto, del plan original del curso:** una agenda de fechas importantes con `GET /api/noticias/agenda` y `POST /api/noticias/agenda` (`{ fecha, titulo }`, 400 si falta un dato).
 
 **Cómo comprobar:** las vistas en `/publicaciones` siguen funcionando, y `GET /api/publicaciones` devuelve JSON.
 
-## Grupo de Login · `src/modulos/login`
+## Grupo 5 · Autenticación y login · `src/modulos/login` y `src/modulos/auth`
 
 El login es el módulo del que dependen todos: el chat, publicaciones y empleos están simulando al usuario.
 
@@ -90,7 +95,7 @@ El login es el módulo del que dependen todos: el chat, publicaciones y empleos 
 
 **Cómo comprobar:** activar `ana.gomez@utap.test` con una clave da 201, y activarla otra vez da 409. Con la clave correcta el login da 200 y entra al chat; con una clave incorrecta da 401.
 
-## Grupo de Chat · `src/modulos/chat`
+## Grupo 2 · Chat y mensajes · `src/modulos/chat`
 
 1. **Express 5.** Ahora el proyecto usa Express 5, que lleva solo los errores de las funciones `async`. En `chat-api.js` quite el envoltorio `handle`. Responda el 401 del login con `ErrorHttp`, importado con `import ErrorHttp from '../../compartido/ErrorHttp.js'`.
 2. **Login real.** Coordine con el grupo de Login. Cuando exista `/api/auth/login`, cambie `client/session.js` para que, si no hay sesión, mande al usuario a `/login/`. Se conservan `getUser`, `login` y `logout`.
@@ -108,7 +113,7 @@ El login es el módulo del que dependen todos: el chat, publicaciones y empleos 
 
 ## Entrega
 
-1. `git push origin modulo/<su-modulo>` en su fork.
-2. En GitHub, abra un **pull request** hacia `whenao-web/Desarrollo_web2_2026_2`, rama `main`.
+1. `git push` en la rama de su grupo.
+2. En GitHub, abra un **pull request** de su rama hacia `main`. El docente lo revisa y lo integra al final de cada sesión: así los módulos se van uniendo poco a poco y no todo el último día.
 3. En la descripción del pull request escriba los integrantes, qué hizo cada uno y cómo probarlo.
 4. Antes de enviarlo, compruebe que `npm run dev` arranca sin errores y que los demás módulos siguen funcionando.

@@ -4,22 +4,22 @@ Proyecto integrador de **Desarrollo Web II** en la UTAP. Docente: **William Hena
 
 Es una red social universitaria. Cada grupo construye un módulo y todos los módulos corren en un solo servidor Express:
 
-| Módulo | Dirección | Viene de | Estado |
-| --- | --- | --- | --- |
-| Login | `/login/` | zip `Login-Servidor` | Solo la página: falta `/api/auth` |
-| Chat | `/chat/` | repositorio `chat-utap` | Funciona (tiempo real, base de datos) |
-| Empleos | `/empleos/` y `/api/empleos` | zip `Servidor` | Funciona, con un error pendiente |
-| Publicaciones | `/publicaciones` | zip `publicaciones` | Funciona (vistas EJS), falta API JSON |
-| Carreras | `/api/carreras` | repositorio `CARRERAS` | Funciona (API JSON) |
+| Grupo | Módulo | Dirección | Rama | Estado |
+| --- | --- | --- | --- | --- |
+| 1 | Carreras y grupos | `/api/carreras` | `grupo1-carreras` | Funciona (API JSON) |
+| 2 | Chat y mensajes | `/chat/` | `grupo2-chat` | Funciona (tiempo real, base de datos) |
+| 3 | Empleos y prácticas | `/empleos/` y `/api/empleos` | `grupo3-empleos` | Funciona, con un error pendiente |
+| 4 | Noticias y agenda | `/publicaciones` | `grupo4-noticias` | Funciona (vistas EJS), falta API JSON |
+| 5 | Autenticación y login | `/login/` | `grupo5-auth` | Solo la página: falta `/api/auth` |
 
-Los integrantes de cada grupo están en [docs/grupos.md](docs/grupos.md).
+Los integrantes de cada grupo están en [docs/grupos.md](docs/grupos.md). La organización por grupos viene del repositorio del profesor anterior, `jdnunezfranco/RED_SOCIAL_UTAP`. El código de cada módulo es el que entregó cada grupo.
 
 ## Cómo correrlo
 
 Requisitos: Node.js 20.11 o superior, Git y VS Code.
 
 ```bash
-git clone https://github.com/<su-usuario>/Desarrollo_web2_2026_2.git
+git clone https://github.com/whenao-web/Desarrollo_web2_2026_2.git
 cd Desarrollo_web2_2026_2
 npm install
 cp .env.example .env      # en PowerShell: Copy-Item .env.example .env
@@ -60,7 +60,7 @@ talleres/              talleres del curso
 ## Reglas para trabajar en el repositorio
 
 1. Cada grupo trabaja **solo dentro de su carpeta** `src/modulos/<su-modulo>`. Fuera de ella solo se toca una línea de `src/app.js` para montar el módulo.
-2. Se trabaja en un **fork**, en una rama `modulo/<nombre>`, y se entrega con un **pull request** a este repositorio. Solo se integra lo que llega por pull request.
+2. Todos trabajan en **este repositorio**, cada grupo en **su rama** (ver la tabla). Nadie sube directo a `main`: cada grupo abre un **pull request** de su rama a `main` y el docente lo integra al final de cada sesión.
 3. Cada integrante hace sus propios commits, con mensajes claros (`feat:`, `fix:`, `docs:`, `refactor:`).
 4. Nunca se suben `.env`, `node_modules`, claves ni datos reales de personas. Los ejemplos usan datos ficticios.
 5. Para errores se usa `ErrorHttp` y se deja que Express 5 los lleve al manejador central: no se escribe `res.status(404)` a mano en cada ruta.
