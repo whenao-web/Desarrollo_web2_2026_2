@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2e4f8f">
+  <title>Chat UTAP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="module" src="chat.js"></script>
+</head>
+
+<body>
+  <main id="app" class="card card--wide app" data-view="list">
+    <aside class="sidebar">
+      <header class="card__header">
+        <img class="card__logo" src="img/logo-utap.png" alt="UTAP" width="161" height="37">
+        <button type="button" id="logout" class="button button--ghost">Salir</button>
+      </header>
+
+      <p class="sidebar__user">
+        <strong id="current-user"></strong>
+        <small id="current-career"></small>
+      </p>
+
+      <nav class="sidebar__nav" aria-label="Conversaciones">
+        <h2 class="sidebar__title">Canales</h2>
+        <ul id="channels" class="conversation-list"></ul>
+
+        <h2 class="sidebar__title">Mensajes directos</h2>
+        <ul id="directs" class="conversation-list"></ul>
+
+        <h2 class="sidebar__title">Directorio</h2>
+        <label for="search" class="visually-hidden">Buscar compañeros</label>
+        <input type="search" id="search" class="input sidebar__search"
+          placeholder="Buscar por nombre o carrera" autocomplete="off">
+        <ul id="directory" class="conversation-list"></ul>
+      </nav>
+    </aside>
+
+    <section class="conversation" aria-labelledby="conversation-title">
+      <header class="conversation__header">
+        <button type="button" id="back" class="button button--back" aria-label="Volver a las conversaciones">←</button>
+        <div>
+          <h2 id="conversation-title" class="conversation__title">Elige una conversación</h2>
+          <p id="conversation-subtitle" class="conversation__subtitle"></p>
+        </div>
+      </header>
+
+      <ul id="messages" class="chat__messages" aria-live="polite" aria-label="Mensajes"></ul>
+
+      <form id="form" class="chat__form">
+        <button type="button" id="emoji-button" class="button button--emoji"
+          popovertarget="emoji-panel" aria-label="Insertar emoji" disabled>😊</button>
+        <div id="emoji-panel" class="emoji-panel" popover aria-label="Emojis"></div>
+
+        <label for="input" class="visually-hidden">Mensaje</label>
+        <input type="text" id="input" class="input" name="message"
+          placeholder="Escribe un mensaje" autocomplete="off" required maxlength="500" disabled>
+        <button type="submit" id="send" class="button" disabled>Enviar</button>
+      </form>
+    </section>
+  </main>
+</body>
+
+</html>

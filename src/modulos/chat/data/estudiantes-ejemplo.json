@@ -1,0 +1,21 @@
+{
+  "_nota": "Datos FICTICIOS para desarrollo. Las carreras son las del módulo de carreras (src/modulos/carreras/data/careers.json).",
+  "careers": [
+    "Tecnología en Desarrollo de Sistemas Informáticos",
+    "Tecnología en Gestión Administrativa y Financiera",
+    "Tecnología en Producción Gráfica",
+    "Tecnología en Gestión Contable y Financiera"
+  ],
+  "students": [
+    { "name": "Ana Gómez", "email": "ana.gomez@utap.test", "career": "Tecnología en Desarrollo de Sistemas Informáticos" },
+    { "name": "Carlos Pérez", "email": "carlos.perez@utap.test", "career": "Tecnología en Desarrollo de Sistemas Informáticos" },
+    { "name": "Laura Martínez", "email": "laura.martinez@utap.test", "career": "Tecnología en Desarrollo de Sistemas Informáticos" },
+    { "name": "Andrés Rodríguez", "email": "andres.rodriguez@utap.test", "career": "Tecnología en Gestión Administrativa y Financiera" },
+    { "name": "Valentina López", "email": "valentina.lopez@utap.test", "career": "Tecnología en Gestión Administrativa y Financiera" },
+    { "name": "Santiago Díaz", "email": "santiago.diaz@utap.test", "career": "Tecnología en Gestión Administrativa y Financiera" },
+    { "name": "Camila Torres", "email": "camila.torres@utap.test", "career": "Tecnología en Producción Gráfica" },
+    { "name": "Juan Ramírez", "email": "juan.ramirez@utap.test", "career": "Tecnología en Producción Gráfica" },
+    { "name": "Daniela Herrera", "email": "daniela.herrera@utap.test", "career": "Tecnología en Gestión Contable y Financiera" },
+    { "name": "Felipe Castro", "email": "felipe.castro@utap.test", "career": "Tecnología en Gestión Contable y Financiera" }
+  ]
+}

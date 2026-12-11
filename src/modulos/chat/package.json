@@ -1,0 +1,4 @@
+{
+  "type": "module",
+  "description": "El chat está escrito con módulos ES (import/export). Este archivo se lo indica a Node solo para esta carpeta."
+}

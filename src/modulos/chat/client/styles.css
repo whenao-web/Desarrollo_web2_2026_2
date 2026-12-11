@@ -1,0 +1,467 @@
+/* Colores sacados de la pagina de la UTAP (utap.edu.co) */
+:root {
+  color-scheme: light dark;
+
+  --utap-azul: #2e4f8f;
+  --utap-azul-oscuro: #235787;
+  --utap-azul-claro: #1e73be;
+
+  --fondo: light-dark(#eaecee, #121417);
+  --superficie: light-dark(#ffffff, #1c1f24);
+  --texto: light-dark(#383838, #eaecee);
+  --texto-suave: light-dark(#6c757d, #9aa3ad);
+  --burbuja: light-dark(#eaecee, #2a2e35);
+  --borde: light-dark(#d5d9de, #2a2e35);
+
+  --radio: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* ---------- Tarjeta (compartida por login y chat) ---------- */
+
+.card {
+  width: min(100%, 420px);
+  height: min(100dvh - 32px, 720px);
+  display: flex;
+  flex-direction: column;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .12);
+}
+
+.card--compact {
+  height: auto;
+}
+
+.card--wide {
+  width: min(100%, 1040px);
+  height: min(100dvh - 32px, 760px);
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--utap-azul);
+  color: #fff;
+}
+
+.card__logo {
+  height: 32px;
+  width: auto;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ---------- Controles (compartidos) ---------- */
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  font: inherit;
+  color: inherit;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 9999px;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--utap-azul-claro);
+  outline-offset: 1px;
+}
+
+.button {
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--utap-azul);
+  border: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--utap-azul-oscuro);
+}
+
+.button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.button:focus-visible,
+.conversation-item:focus-visible {
+  outline: 2px solid var(--utap-azul-claro);
+  outline-offset: 2px;
+}
+
+/* Botón sobre la cabecera azul */
+.button--ghost {
+  padding: 6px 12px;
+  font-size: .8rem;
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / .6);
+}
+
+.button--ghost:hover {
+  background: rgb(255 255 255 / .15);
+}
+
+/* Solo se ve en móvil */
+.button--back {
+  display: none;
+  padding: 6px 12px;
+  color: var(--texto);
+  background: var(--burbuja);
+}
+
+.button--back:hover {
+  background: var(--borde);
+}
+
+.empty {
+  margin: auto;
+  padding: 8px;
+  font-size: .85rem;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* ---------- Login ---------- */
+
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 16px;
+}
+
+.login__note {
+  margin: 0;
+  font-size: .875rem;
+  color: var(--texto-suave);
+}
+
+.login__label {
+  font-weight: 600;
+}
+
+.login__error {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: .85rem;
+  color: light-dark(#c0392b, #ff6b6b);
+}
+
+/* ---------- Aplicación: barra lateral + conversación ---------- */
+
+.app {
+  flex-direction: row;
+}
+
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--borde);
+}
+
+.sidebar__user {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.sidebar__user small,
+.conversation-item small,
+.conversation__subtitle {
+  font-size: .75rem;
+  color: var(--texto-suave);
+}
+
+.sidebar__nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 8px 16px;
+}
+
+.sidebar__title {
+  margin: 16px 8px 6px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.sidebar__search {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.conversation-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.conversation-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.conversation-item:hover {
+  background: var(--burbuja);
+}
+
+.conversation-item[aria-current="true"] {
+  color: #fff;
+  background: var(--utap-azul);
+}
+
+.conversation-item[aria-current="true"] small {
+  color: rgb(255 255 255 / .75);
+}
+
+.conversation-item__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.conversation-item__title {
+  font-size: .9rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 2px 8px;
+  font-size: .7rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--utap-azul-claro);
+  border-radius: 9999px;
+}
+
+.conversation {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.conversation__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.conversation__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.conversation__subtitle {
+  margin: 0;
+}
+
+/* ---------- Mensajes ---------- */
+
+.chat__messages {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-behavior: smooth;
+}
+
+.message {
+  max-width: 75%;
+  align-self: flex-start;
+  padding: 8px 12px;
+  border-radius: var(--radio);
+  border-bottom-left-radius: 4px;
+  background: var(--burbuja);
+  overflow-wrap: anywhere;
+}
+
+.message p {
+  margin: 0;
+}
+
+.message__author {
+  display: block;
+  margin-bottom: 2px;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--utap-azul-claro);
+}
+
+.message time {
+  display: block;
+  margin-top: 4px;
+  font-size: .7rem;
+  text-align: right;
+  color: var(--texto-suave);
+}
+
+/* Mensajes propios: a la derecha y con el azul UTAP */
+.message--own {
+  align-self: flex-end;
+  border-bottom-left-radius: var(--radio);
+  border-bottom-right-radius: 4px;
+  color: #fff;
+  background: var(--utap-azul);
+}
+
+.message--own time {
+  color: rgb(255 255 255 / .75);
+}
+
+.chat__form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--borde);
+}
+
+/* ---------- Emojis ---------- */
+
+.button--emoji {
+  padding: 0 10px;
+  font-size: 1.25rem;
+  background: transparent;
+}
+
+.button--emoji:hover {
+  background: var(--burbuja);
+}
+
+/* la posicion la pone emoji-picker.js */
+.emoji-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(296px, 100vw - 16px);
+  padding: 8px;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .2);
+}
+
+.emoji-panel:popover-open {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+}
+
+.emoji-panel__item {
+  padding: 4px;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.emoji-panel__item:hover,
+.emoji-panel__item:focus-visible {
+  background: var(--burbuja);
+  outline: none;
+}
+
+/* ---------- Móvil: una vista a la vez ---------- */
+
+@media (width <= 720px) {
+  body {
+    padding: 0;
+  }
+
+  .card--wide {
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: 0;
+  }
+
+  .button--back {
+    display: inline-block;
+  }
+
+  .app[data-view="list"] .conversation,
+  .app[data-view="conversation"] .sidebar {
+    display: none;
+  }
+}
+
+/* no se ve pero los lectores de pantalla si lo leen (lo sacamos de MDN) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
