@@ -35,7 +35,7 @@ async function cargarPublicaciones() {
   const r = await pedir('/api/publicaciones');
   if (!r.ok) {
     caja.innerHTML = mensajeSegun(r, 'GET /api/publicaciones', 'grupo 4')
-      + '<p class="meta" style="margin-top:10px">Mientras tanto, las publicaciones se ven en la página del grupo: <a href="/publicaciones" style="color:var(--verde);font-weight:700">/publicaciones</a>.</p>';
+      + '<p class="meta" style="margin-top:10px">Mientras tanto, las publicaciones se ven en la página del grupo: <a href="/publicaciones" style="color:var(--azul);font-weight:700">/publicaciones</a>.</p>';
     return;
   }
   caja.innerHTML = r.datos.map(tarjetaPublicacion).join('') || '<div class="estado">Todavía no hay publicaciones.</div>';

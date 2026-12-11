@@ -19,13 +19,13 @@ function tarjetaOferta(o) {
     <article class="tarjeta" style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
       <div style="flex:1;min-width:260px">
         <span class="etiqueta">${escapar(TIPOS[o.tipo] || o.tipo)}</span>
-        <span class="etiqueta lima">${escapar(o.modalidad)}</span>
+        <span class="etiqueta celeste">${escapar(o.modalidad)}</span>
         <h3 style="margin-top:10px">${escapar(o.titulo)}</h3>
         <p class="meta" style="margin:0 0 8px">${escapar(o.empresa)} · ${escapar(o.ciudad)} · ${escapar(o.programa)}</p>
         <p>${escapar(o.descripcion)}</p>
       </div>
       <div style="text-align:right;min-width:180px">
-        <p style="font-weight:700;color:var(--verde)">${salario}</p>
+        <p style="font-weight:700;color:var(--azul)">${salario}</p>
         <p class="meta">${contar(total, 'postulación', 'postulaciones')}</p>
         <button class="boton" style="margin-top:12px" data-id="${escapar(o.id)}" data-titulo="${escapar(o.titulo)}" data-empresa="${escapar(o.empresa)}">Postularme</button>
       </div>

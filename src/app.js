@@ -24,7 +24,7 @@ async function crearApp({ io, db }) {
   app.use(cors());
   app.use(express.json());
 
-  // Portal con los enlaces a cada módulo
+  // El front "Campus UTAP" (public/): una página por módulo
   app.use(express.static(path.join(__dirname, '..', 'public')));
 
   // Bienvenida de la API: lista lo que ofrece cada módulo
@@ -34,7 +34,7 @@ async function crearApp({ io, db }) {
       modulos: {
         carreras: '/api/carreras',
         empleos: '/api/empleos',
-        publicaciones: '/publicaciones',
+        publicaciones: '/publicaciones (pendiente: /api/publicaciones)',
         chat: '/chat/',
         login: '/login/ (pendiente: /api/auth)',
       },

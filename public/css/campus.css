@@ -2,28 +2,29 @@
    Basado en el diseño "Campus UTAP" del profesor Julián David Núñez Franco. */
 
 :root {
-  --verde: #126343;
-  --verde-oscuro: #0a432c;
-  --verde-claro: #1b845a;
-  --lima: #dcf836;
-  --menta: #e8f5ec;
-  --menta-borde: #c3e5cb;
+  /* Azules de la UTAP (los de utap.edu.co) */
+  --azul: #2e4f8f;
+  --azul-oscuro: #1e3c6e;
+  --azul-claro: #3d63ad;
+  --celeste: #a9ccf5;
+  --suave: #e8eef8;
+  --suave-borde: #c6d4ec;
 
-  --tinta: #14241b;
-  --tinta-2: #4b5d52;
-  --tinta-suave: #6b7d72;
+  --tinta: #172036;
+  --tinta-2: #4a5568;
+  --tinta-suave: #687288;
 
-  --fondo: #f3f5ee;
-  --fondo-2: #eaece4;
-  --tarjeta: #fdfdfb;
-  --borde: #e2e6dd;
+  --fondo: #f3f5f9;
+  --fondo-2: #e8ecf3;
+  --tarjeta: #fdfdfe;
+  --borde: #dfe4ec;
 
   --peligro: #b42318;
   --peligro-fondo: #fdeeee;
   --aviso: #8a5a00;
   --aviso-fondo: #fef3c7;
 
-  --sombra: 0 8px 24px -6px rgba(18, 38, 25, 0.10), 0 2px 6px -1px rgba(18, 38, 25, 0.05);
+  --sombra: 0 8px 24px -6px rgba(20, 32, 60, 0.12), 0 2px 6px -1px rgba(20, 32, 60, 0.06);
   --radio: 14px;
   --radio-grande: 20px;
 }
@@ -59,12 +60,12 @@ code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.88em; ba
 .marca { display: flex; align-items: center; gap: 10px; }
 .marca-logo {
   width: 36px; height: 36px; border-radius: 10px;
-  background: var(--verde); color: var(--lima);
+  background: var(--azul); color: var(--celeste);
   display: grid; place-items: center;
   font-family: "Manrope", sans-serif; font-weight: 800; font-size: 18px;
 }
 .marca-nombre { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 17px; line-height: 1.1; }
-.marca-sub { font-size: 11px; font-weight: 700; color: var(--verde); letter-spacing: 0.08em; text-transform: uppercase; }
+.marca-sub { font-size: 11px; font-weight: 700; color: var(--azul); letter-spacing: 0.08em; text-transform: uppercase; }
 
 .nav { display: flex; gap: 4px; margin: 0 auto; flex-wrap: wrap; }
 .nav a {
@@ -73,13 +74,13 @@ code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.88em; ba
   color: var(--tinta-2); font-weight: 600; font-size: 14px;
 }
 .nav a:hover { background: var(--fondo-2); color: var(--tinta); }
-.nav a.activo { background: var(--menta); color: var(--verde); }
+.nav a.activo { background: var(--suave); color: var(--azul); }
 .nav svg, .icono { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 .usuario { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
 .avatar {
   width: 34px; height: 34px; border-radius: 50%;
-  background: var(--verde-claro); color: #fdfdfb;
+  background: var(--azul-claro); color: #fdfdfb;
   display: grid; place-items: center; font-weight: 700;
 }
 
@@ -88,25 +89,25 @@ code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.88em; ba
 .columnas { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
 .pila { display: flex; flex-direction: column; gap: 24px; }
 
-/* Banner verde de cada módulo */
+/* Banner azul de cada módulo */
 .hero {
   position: relative; overflow: hidden;
-  background: radial-gradient(circle at 85% 10%, rgba(220, 248, 54, 0.16), transparent 45%),
-              linear-gradient(135deg, var(--verde) 0%, var(--verde-oscuro) 100%);
-  color: #f4f8f2;
+  background: radial-gradient(circle at 85% 10%, rgba(169, 204, 245, 0.22), transparent 45%),
+              linear-gradient(135deg, var(--azul) 0%, var(--azul-oscuro) 100%);
+  color: #f4f7fc;
   border-radius: var(--radio-grande);
   padding: 30px 34px;
   margin-bottom: 28px;
   box-shadow: var(--sombra);
 }
-.hero .ceja { color: var(--lima); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+.hero .ceja { color: var(--celeste); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
 .hero h1 { color: #fdfdfb; font-size: 30px; margin-bottom: 8px; }
-.hero p { color: #d3e6da; max-width: 680px; }
+.hero p { color: #d5e1f3; max-width: 680px; }
 .a-cargo {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   margin-top: 20px; padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 13px; font-weight: 700; color: #f4f8f2;
+  font-size: 13px; font-weight: 700; color: #f4f7fc;
 }
 .a-cargo span {
   background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18);
@@ -122,12 +123,12 @@ code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.88em; ba
 .tarjeta {
   background: var(--tarjeta); border: 1px solid var(--borde);
   border-radius: var(--radio); padding: 20px;
-  box-shadow: 0 2px 4px rgba(18, 38, 25, 0.04);
+  box-shadow: 0 2px 4px rgba(20, 32, 60, 0.04);
 }
 .tarjeta h3 { font-size: 17px; margin-bottom: 6px; }
 .tarjeta p { color: var(--tinta-2); font-size: 14px; }
 .tarjeta .meta { color: var(--tinta-suave); font-size: 13px; margin-top: 8px; }
-a.tarjeta:hover { border-color: var(--menta-borde); box-shadow: var(--sombra); }
+a.tarjeta:hover { border-color: var(--suave-borde); box-shadow: var(--sombra); }
 
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .lista { display: flex; flex-direction: column; gap: 14px; }
@@ -135,9 +136,9 @@ a.tarjeta:hover { border-color: var(--menta-borde); box-shadow: var(--sombra); }
 /* Etiquetas */
 .etiqueta {
   display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-  padding: 3px 10px; border-radius: 999px; background: var(--menta); color: var(--verde);
+  padding: 3px 10px; border-radius: 999px; background: var(--suave); color: var(--azul);
 }
-.etiqueta.lima { background: var(--lima); color: var(--verde-oscuro); }
+.etiqueta.celeste { background: var(--celeste); color: var(--azul-oscuro); }
 .etiqueta.aviso { background: var(--aviso-fondo); color: var(--aviso); }
 
 /* Filtros */
@@ -146,23 +147,23 @@ a.tarjeta:hover { border-color: var(--menta-borde); box-shadow: var(--sombra); }
   border: 1px solid var(--borde); background: var(--tarjeta); color: var(--tinta-2);
   padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: 13px; cursor: pointer;
 }
-.chip:hover { border-color: var(--menta-borde); }
-.chip.activo { background: var(--verde); border-color: var(--verde); color: #fdfdfb; }
+.chip:hover { border-color: var(--suave-borde); }
+.chip.activo { background: var(--azul); border-color: var(--azul); color: #fdfdfb; }
 .campo {
   border: 1px solid var(--borde); background: var(--tarjeta); border-radius: 10px;
   padding: 9px 12px; min-width: 0;
 }
-.campo:focus { outline: 2px solid var(--verde-claro); outline-offset: 1px; }
+.campo:focus { outline: 2px solid var(--azul-claro); outline-offset: 1px; }
 
 /* Botones */
 .boton {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--verde); color: #fdfdfb; border: none;
+  background: var(--azul); color: #fdfdfb; border: none;
   padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer;
 }
-.boton:hover { background: var(--verde-claro); }
-.boton.secundario { background: var(--tarjeta); color: var(--verde); border: 1px solid var(--menta-borde); }
-.boton.secundario:hover { background: var(--menta); }
+.boton:hover { background: var(--azul-claro); }
+.boton.secundario { background: var(--tarjeta); color: var(--azul); border: 1px solid var(--suave-borde); }
+.boton.secundario:hover { background: var(--suave); }
 
 /* Estados: cargando, pendiente y error */
 .estado {
@@ -179,7 +180,7 @@ a.tarjeta:hover { border-color: var(--menta-borde); box-shadow: var(--sombra); }
 .mini:first-of-type { border-top: none; }
 .fecha {
   width: 46px; flex: none; text-align: center; border-radius: 10px;
-  background: var(--menta); color: var(--verde); padding: 6px 0; line-height: 1.1;
+  background: var(--suave); color: var(--azul); padding: 6px 0; line-height: 1.1;
 }
 .fecha b { display: block; font-size: 18px; font-family: "Manrope", sans-serif; }
 .fecha small { font-size: 10px; font-weight: 700; text-transform: uppercase; }
@@ -190,7 +191,7 @@ a.tarjeta:hover { border-color: var(--menta-borde); box-shadow: var(--sombra); }
 .modulo { display: flex; flex-direction: column; gap: 10px; }
 .modulo .cabeza { display: flex; align-items: center; justify-content: space-between; }
 .modulo .icono-grande {
-  width: 42px; height: 42px; border-radius: 12px; background: var(--menta); color: var(--verde);
+  width: 42px; height: 42px; border-radius: 12px; background: var(--suave); color: var(--azul);
   display: grid; place-items: center;
 }
 .modulo .icono-grande svg { width: 22px; height: 22px; }
@@ -198,9 +199,9 @@ a.tarjeta:hover { border-color: var(--menta-borde); box-shadow: var(--sombra); }
 /* Ventana de postulación */
 dialog {
   border: none; border-radius: var(--radio-grande); padding: 26px; width: min(440px, 92vw);
-  box-shadow: 0 24px 60px rgba(10, 30, 20, 0.3); margin: auto;
+  box-shadow: 0 24px 60px rgba(10, 20, 45, 0.3); margin: auto;
 }
-dialog::backdrop { background: rgba(10, 30, 20, 0.45); }
+dialog::backdrop { background: rgba(10, 20, 45, 0.45); }
 dialog h3 { margin-bottom: 4px; }
 dialog form { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
 dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
