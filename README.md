@@ -31,6 +31,7 @@ Abrir <http://localhost:3000>. La página de inicio tiene un enlace a cada módu
 - La base de datos es un archivo local (`datos/utap.db`) que se crea solo: no hace falta crear cuentas.
 - La primera vez, el chat carga un directorio de estudiantes **ficticios**. Para entrar al chat se usa `ana.gomez@utap.test`, y en otra pestaña `carlos.perez@utap.test`.
 - `npm test` corre las pruebas.
+- `npm run sql -- "SELECT * FROM tabla"` muestra lo que hay en una tabla de la base de datos.
 - Para importar ofertas reales en empleos hay que poner una clave propia de Jooble en `JOOBLE_API_KEY`, dentro de `.env`.
 
 ## Estructura
@@ -93,7 +94,9 @@ El archivo `.vscode/utap.code-snippets` se activa solo al abrir la carpeta en VS
 | `utap-error` / `utap-error-import` | `throw new ErrorHttp(...)` y su `require` |
 | `utap-buscar` | buscar por id o lanzar 404 |
 | `utap-repo-memoria` | repositorio `async` en memoria |
-| `utap-repo-sql` | repositorio con la base de datos (`src/db.js`) |
+| `utap-repo-sql` | repositorio con la base de datos (`src/db.js`): las mismas funciones que el de memoria |
+| `utap-tabla` | `CREATE TABLE` con llave primaria, obligatorio, único y llave foránea |
+| `utap-sql` | una consulta con parámetros `?` |
 | `utap-validar` | middleware de validación que responde 400 con detalles |
 | `utap-json` | leer y guardar un archivo JSON con `fs/promises` |
 | `utap-fetch` | petición `fetch` con `async/await` desde el navegador |
@@ -101,8 +104,8 @@ El archivo `.vscode/utap.code-snippets` se activa solo al abrir la carpeta en VS
 | `utap-test` | prueba con `node:test` y el patrón AAA |
 | `utap-socket` | evento de socket.io que responde al cliente |
 
-El [paso a paso del módulo en vivo](docs/live-coding.md) muestra cómo armar un módulo completo con estos snippets.
+El [paso a paso del módulo en vivo](docs/live-coding.md) muestra cómo armar un módulo completo con estos snippets y pasarlo a la base de datos.
 
 ## Talleres
 
-- [Taller: integración y asincronía por módulo](talleres/taller-integracion.md) · [en PDF](docs/taller/taller-integracion.pdf)
+- [Taller: la red social UTAP con base de datos](talleres/taller-base-de-datos.md) · [en PDF](docs/taller/taller-base-de-datos.pdf)

@@ -1,6 +1,6 @@
-# Paso a paso: un módulo completo con snippets
+# Paso a paso: un módulo completo con snippets y base de datos
 
-Este es el módulo que se escribió en vivo en la sesión del 10 de diciembre de 2026. Es un CRUD de **eventos** de la UTAP, asíncrono y con errores manejados con `ErrorHttp`. Repítalo en su equipo antes de empezar el taller: es el modelo que cada grupo sigue con su propio módulo.
+Este es el módulo que se escribe en vivo en clase. Es un CRUD de **eventos** de la UTAP, asíncrono, con errores manejados con `ErrorHttp` y guardado en la base de datos. Los pasos 1 a 5 lo arman en memoria; los pasos 6 a 8 lo pasan a la base de datos. Repítalo en su equipo antes de empezar el taller: es el modelo que cada grupo sigue con su propio módulo.
 
 **No lo suba a `main` ni a la rama de su grupo.** Es una práctica. Hágalo en una rama aparte:
 
@@ -98,6 +98,64 @@ En `POST` y `PUT` use **Body → raw → JSON**.
 
 Al final, pida otra vez `GET /api/eventos/1`: responde 404, porque ya no existe.
 
+## Paso 6 · Guardar en la base de datos
+
+Hasta aquí los eventos viven en un arreglo: si el servidor se reinicia, se pierden. Ahora se guardan en la base de datos del proyecto (`src/db.js`). Es un archivo, `datos/utap.db`, y se consulta con SQL.
+
+Abra `src/modulos/eventos/eventos.repositorio.js`, borre todo, escriba `utap-repo-sql`, `Enter`, y llene los tres campos: `eventos`, `Tab`, `nombre`, `Tab`, `fecha`.
+
+```js
+const tablaLista = db.execute(`CREATE TABLE IF NOT EXISTS eventos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre TEXT NOT NULL,
+  fecha TEXT
+)`);
+
+async function crear({ nombre, fecha = null }) {
+  await tablaLista;
+  const { rows } = await db.execute({
+    sql: 'INSERT INTO eventos (nombre, fecha) VALUES (?, ?) RETURNING *',
+    args: [nombre, fecha],
+  });
+  return rows[0];
+}
+```
+
+Fíjese en tres cosas:
+
+- **Solo cambió el repositorio.** El router y el controlador quedan igual, porque el repositorio nuevo tiene las mismas funciones: `listar`, `buscarPorId`, `crear`, `actualizar` y `eliminar`.
+- **Los datos van en `args`, nunca pegados al SQL.** Cada `?` se reemplaza por un valor de `args`, en orden. Si se pega el texto del usuario dentro del SQL, cualquiera puede escribir SQL en un formulario (inyección SQL).
+- **`db.execute` devuelve una promesa.** Por eso cada función es `async` y usa `await`, como en el repositorio en memoria.
+
+## Paso 7 · Comprobar que los datos no se pierden
+
+1. Cree dos eventos con `POST /api/eventos`, uno con fecha: `{ "nombre": "Feria de software", "fecha": "2026-12-12" }`.
+2. Detenga el servidor (`Ctrl + C`) y arránquelo otra vez con `npm run dev`.
+3. `GET /api/eventos`: los eventos siguen ahí.
+4. Vea la tabla directamente, en otra terminal:
+
+   ```bash
+   npm run sql -- "SELECT * FROM eventos"
+   ```
+
+Borre un evento y cree otro: el id nuevo no reutiliza el borrado, porque `AUTOINCREMENT` nunca repite un id.
+
+## Paso 8 · Validar antes de guardar
+
+Pruebe `POST /api/eventos` con `{}`: responde **500**. La columna `nombre` es `NOT NULL` y la base de datos rechaza la fila. Es un error de quien envía los datos, así que debe ser un **400** con una explicación.
+
+1. Cree `src/modulos/eventos/eventos.validar.js`, escriba `utap-validar`, `Enter`, y llene `Evento`, `Tab`, `nombre`.
+2. En `index.js`, impórtelo y póngalo antes del controlador en `POST` y `PUT`:
+
+   ```js
+   const validarEvento = require('./eventos.validar');
+
+   router.post('/', validarEvento, controlador.crear);
+   router.put('/:id', validarEvento, controlador.actualizar);
+   ```
+
+Ahora `POST /api/eventos` con `{}` responde **400** `{ "error": "Datos inválidos", "detalles": ["nombre es obligatorio"] }`.
+
 ## Para terminar
 
 Guarde la práctica en su propia rama, vuelva a la rama de su grupo y borre la práctica:
@@ -113,4 +171,4 @@ Si se salta el commit, los archivos de `eventos` se pasan a la rama de su grupo.
 
 ## Ahora, con su módulo
 
-Haga lo mismo con el módulo de su grupo: vuélvalo asíncrono y cambie los `res.status(404)` y `res.status(400)` escritos a mano por `throw new ErrorHttp(...)`. El detalle de cada grupo está en el [taller](../talleres/taller-integracion.md).
+Haga lo mismo con el módulo de su grupo: vuélvalo asíncrono, cambie los `res.status(404)` y `res.status(400)` escritos a mano por `throw new ErrorHttp(...)` y guarde sus datos en la base de datos. El detalle de cada grupo está en el [taller](../talleres/taller-base-de-datos.md).

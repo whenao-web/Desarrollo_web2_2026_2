@@ -172,38 +172,55 @@
   "Repositorio async con libSQL": {
     "scope": "javascript",
     "prefix": "utap-repo-sql",
-    "description": "Repositorio con la base de datos del proyecto (src/db.js)",
+    "description": "Repositorio con la base de datos: las mismas funciones que el de memoria, con SQL",
     "body": [
       "// Repositorio de ${1:recursos} con la base de datos: todo el SQL de la tabla está aquí.",
+      "// Tiene las mismas funciones que el repositorio en memoria: el controlador no cambia.",
       "const db = require('../../db');",
       "",
-      "async function iniciar() {",
-      "  await db.execute(`CREATE TABLE IF NOT EXISTS ${1:recursos} (",
-      "    id INTEGER PRIMARY KEY AUTOINCREMENT,",
-      "    ${2:nombre} TEXT NOT NULL",
-      "  )`);",
-      "}",
+      "// La tabla se crea una sola vez, al cargar el archivo. Cada función espera a que exista.",
+      "const tablaLista = db.execute(`CREATE TABLE IF NOT EXISTS ${1:recursos} (",
+      "  id INTEGER PRIMARY KEY AUTOINCREMENT,",
+      "  ${2:nombre} TEXT NOT NULL,",
+      "  ${3:descripcion} TEXT",
+      ")`);",
       "",
       "async function listar() {",
+      "  await tablaLista;",
       "  const { rows } = await db.execute('SELECT * FROM ${1:recursos} ORDER BY id');",
       "  return rows;",
       "}",
       "",
       "async function buscarPorId(id) {",
+      "  await tablaLista;",
       "  const { rows } = await db.execute({ sql: 'SELECT * FROM ${1:recursos} WHERE id = ?', args: [id] });",
-      "  return rows[0] ?? null;",
+      "  return rows[0];",
       "}",
       "",
-      "async function crear({ ${2:nombre} }) {",
+      "async function crear({ ${2:nombre}, ${3:descripcion} = null }) {",
+      "  await tablaLista;",
       "  const { rows } = await db.execute({",
-      "    sql: 'INSERT INTO ${1:recursos} (${2:nombre}) VALUES (?) RETURNING *',",
-      "    args: [${2:nombre}],",
+      "    sql: 'INSERT INTO ${1:recursos} (${2:nombre}, ${3:descripcion}) VALUES (?, ?) RETURNING *',",
+      "    args: [${2:nombre}, ${3:descripcion}],",
       "  });",
       "  return rows[0];",
       "}",
       "",
-      "module.exports = { iniciar, listar, buscarPorId, crear };",
-      ""
+      "async function actualizar(id, { ${2:nombre}, ${3:descripcion} = null }) {",
+      "  await tablaLista;",
+      "  const { rows } = await db.execute({",
+      "    sql: 'UPDATE ${1:recursos} SET ${2:nombre} = ?, ${3:descripcion} = ? WHERE id = ? RETURNING *',",
+      "    args: [${2:nombre}, ${3:descripcion}, id],",
+      "  });",
+      "  return rows[0];",
+      "}",
+      "",
+      "async function eliminar(id) {",
+      "  await tablaLista;",
+      "  await db.execute({ sql: 'DELETE FROM ${1:recursos} WHERE id = ?', args: [id] });",
+      "}",
+      "",
+      "module.exports = { listar, buscarPorId, crear, actualizar, eliminar };"
     ]
   },
   "Middleware de validación": {
@@ -341,6 +358,31 @@
       "  }",
       "});",
       ""
+    ]
+  },
+  "BD: crear una tabla": {
+    "scope": "javascript",
+    "prefix": "utap-tabla",
+    "description": "CREATE TABLE con llave primaria, obligatorio, único y llave foránea",
+    "body": [
+      "CREATE TABLE IF NOT EXISTS ${1:postulaciones} (",
+      "  id INTEGER PRIMARY KEY AUTOINCREMENT,",
+      "  ${2:correo} TEXT NOT NULL,",
+      "  ${3:empleo_id} INTEGER NOT NULL REFERENCES ${4:empleos}(id),",
+      "  creado_en TEXT NOT NULL DEFAULT (datetime('now')),",
+      "  UNIQUE (${2:correo}, ${3:empleo_id})",
+      ")"
+    ]
+  },
+  "BD: una consulta con parámetros": {
+    "scope": "javascript",
+    "prefix": "utap-sql",
+    "description": "db.execute con parámetros ? (nunca concatenar datos en el SQL)",
+    "body": [
+      "const { rows } = await db.execute({",
+      "  sql: '${1:SELECT * FROM recursos WHERE campo = ?}',",
+      "  args: [${2:valor}],",
+      "});"
     ]
   }
 }
