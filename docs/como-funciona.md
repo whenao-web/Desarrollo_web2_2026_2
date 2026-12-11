@@ -1,6 +1,6 @@
 # Cómo está conectada la red social UTAP
 
-Este documento explica cómo se conectan las piezas del proyecto: el front, el servidor, los módulos de los grupos y la base de datos. También explica cómo se trabaja con las ramas y cómo se publica.
+Este documento explica cómo se conectan las piezas del proyecto: el front, el servidor, los módulos de los grupos y la base de datos. También explica cómo se trabaja con las ramas y cómo se prueba.
 
 ## La idea en una frase
 
@@ -62,7 +62,6 @@ Si la ruta no existe, ningún módulo responde y llega hasta `rutaNoEncontrada`,
 - **Cómo se le pregunta:** `await db.execute({ sql: 'SELECT ... WHERE id = ?', args: [id] })` devuelve `{ rows }`: un arreglo de objetos, listo para `res.json`.
 - **Cuándo se crean las tablas:** cada módulo ejecuta `CREATE TABLE IF NOT EXISTS ...` al arrancar. La primera vez crea la tabla y las siguientes no hace nada.
 - **Cómo verla:** `npm run sql -- "SELECT * FROM careers"`.
-- **En la nube:** la misma base existe en Turso. Se cambia `DB_URL` y `DB_TOKEN` en `.env` y el código queda igual.
 
 El archivo `.db` no se sube a GitHub: cada persona tiene su propia base con sus datos de prueba.
 
@@ -100,24 +99,14 @@ El ciclo es el mismo para todos:
 3. El docente lo revisa y lo integra.
 4. Todos traen lo nuevo: `git checkout <su-rama>` y `git pull origin main`.
 
-## ¿Se puede publicar en GitHub?
+## Cómo se prueba
 
-| Opción | ¿Sirve? | Por qué |
-| --- | --- | --- |
-| **GitHub Pages** | No | Solo publica archivos estáticos (HTML, CSS, JS). Este proyecto necesita un servidor Node.js corriendo: la API, el chat en tiempo real y la base de datos. Las páginas cargarían, pero todo diría "Pendiente". |
-| **GitHub Codespaces** | Sí, para clase y para la demostración | Corre el proyecto completo en una máquina de GitHub en la nube y da una dirección web. |
-| **Un servicio de hosting** (Render, Railway u otro) más **Turso** | Sí, para un enlace permanente | Corre el servidor todo el tiempo. La base va en Turso, porque en esos servicios el archivo `.db` se borra en cada despliegue. |
+El proyecto se corre en el equipo de cada uno:
 
-### Codespaces, paso a paso
+1. `npm install` (solo la primera vez y cuando cambie `package.json`).
+2. `npm run dev`: arranca el servidor y lo reinicia solo con cada cambio.
+3. Abrir <http://localhost:3000>. Las secciones que dicen "Pendiente" son las rutas que todavía no existen.
+4. `npm run sql -- "SELECT * FROM careers"`: ver una tabla desde otra terminal.
+5. `npm test`: correr las pruebas.
 
-1. En el repositorio de GitHub: **Code → Codespaces → Create codespace on main** (o sobre la rama que quiera mostrar).
-2. Se abre VS Code en el navegador, con el proyecto ya instalado (lo hace `.devcontainer/devcontainer.json`).
-3. En la terminal: `npm run dev`.
-4. Aparece un aviso con el puerto 3000: **Open in Browser**. Esa es la red social funcionando.
-5. Para que otros la vean: pestaña **Ports**, clic derecho en el 3000 → **Port Visibility → Public**, y comparta la dirección.
-
-Tenga en cuenta:
-
-- Cada cuenta personal de GitHub tiene una cuota gratuita de horas de Codespaces al mes, y cada estudiante puede crear el suyo.
-- El codespace se detiene solo después de un rato sin uso. Al detenerse, la dirección deja de funcionar hasta que se vuelva a abrir y se corra `npm run dev`.
-- La base de datos del codespace es nueva y está vacía. El chat carga sus estudiantes ficticios solo.
+No se publica en GitHub Pages: Pages solo entrega archivos sueltos, y este proyecto necesita el servidor de Node corriendo para la API, el chat y la base de datos.

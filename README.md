@@ -75,7 +75,7 @@ Al abrir <http://localhost:3000> aparece el Campus UTAP, el front de la red soci
 | `/noticias.html` | `GET /api/publicaciones`, `GET /api/noticias/agenda` | 4 |
 | `/login/` | `POST /api/auth/login` | 5 |
 
-Cada grupo edita solo su página (`public/<módulo>.html` y `public/js/<módulo>.js`). Cómo se conecta todo, de la página a la base de datos, y cómo publicarlo con GitHub Codespaces: [docs/como-funciona.md](docs/como-funciona.md). El diseño se basa en el Campus UTAP del profesor Julián David Núñez Franco.
+Cada grupo edita solo su página (`public/<módulo>.html` y `public/js/<módulo>.js`). Cómo se conecta todo, de la página a la base de datos, y cómo se prueba: [docs/como-funciona.md](docs/como-funciona.md). El diseño se basa en el Campus UTAP del profesor Julián David Núñez Franco.
 
 ## Reglas para trabajar en el repositorio
 
