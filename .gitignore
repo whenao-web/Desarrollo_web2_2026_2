@@ -1,0 +1,16 @@
+node_modules/
+
+# credenciales: nunca al repositorio (usar .env.example como guía)
+.env
+
+# base de datos local
+datos/*.db
+datos/*.db-*
+
+# imágenes que suben los usuarios
+src/modulos/publicaciones/publico/subidas/*
+!src/modulos/publicaciones/publico/subidas/.gitkeep
+
+# datos reales de estudiantes: nunca al repositorio
+src/modulos/chat/data/*
+!src/modulos/chat/data/estudiantes-ejemplo.json
