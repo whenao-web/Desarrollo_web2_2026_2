@@ -30,7 +30,7 @@ Todos trabajamos en **un solo repositorio**: `https://github.com/whenao-web/Desa
 
 3. Abra <http://localhost:3000> y entre a **todos** los módulos. Verifique que el suyo funciona igual que antes.
 4. Cámbiese a la rama de su grupo (está en `docs/grupos.md`), por ejemplo `git checkout grupo3-empleos`. Antes de empezar a trabajar cada día, traiga lo último con `git pull`.
-5. Abra la carpeta en VS Code. En cualquier archivo `.js`, escriba `utap-` y verá los snippets del proyecto. La lista está en el README.
+5. Abra la carpeta en VS Code. En cualquier archivo `.js`, escriba `utap-` y verá los snippets del proyecto. La lista está en el README, y el paso a paso del módulo que se hizo en vivo está en `docs/live-coding.md`.
 
 **Reglas:**
 - Trabaje solo dentro de la carpeta de su grupo (`src/modulos/...`).

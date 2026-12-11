@@ -101,6 +101,8 @@ El archivo `.vscode/utap.code-snippets` se activa solo al abrir la carpeta en VS
 | `utap-test` | prueba con `node:test` y el patrón AAA |
 | `utap-socket` | evento de socket.io que responde al cliente |
 
+El [paso a paso del módulo en vivo](docs/live-coding.md) muestra cómo armar un módulo completo con estos snippets.
+
 ## Talleres
 
 - [Taller: integración y asincronía por módulo](talleres/taller-integracion.md)
