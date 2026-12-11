@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empleos · Campus UTAP</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=Manrope:wght@600..800&display=swap">
+  <link rel="stylesheet" href="/css/campus.css">
+</head>
+<body data-pagina="empleos">
+  <main class="contenedor">
+    <section class="hero" id="hero">
+      <p class="ceja">Oportunidades laborales y prácticas</p>
+      <h1>Bolsa de empleo y prácticas</h1>
+      <p>Prácticas, monitorías y ofertas de trabajo para estudiantes y egresados de la UTAP. Postúlese en línea.</p>
+    </section>
+
+    <div class="seccion-titulo">
+      <div><h2>Ofertas</h2><p>Datos de <code>GET /api/empleos</code></p></div>
+      <span class="etiqueta" id="total"></span>
+    </div>
+
+    <form class="filtros" id="filtros">
+      <input class="campo" type="search" name="q" placeholder="Buscar por cargo o empresa" aria-label="Buscar" style="flex:1;min-width:220px">
+      <select class="campo" name="tipo" aria-label="Tipo">
+        <option value="">Todos los tipos</option>
+        <option value="practica">Práctica</option>
+        <option value="empleo">Empleo</option>
+        <option value="monitoria">Monitoría</option>
+        <option value="pasantia">Pasantía</option>
+      </select>
+      <select class="campo" name="modalidad" aria-label="Modalidad">
+        <option value="">Cualquier modalidad</option>
+        <option value="presencial">Presencial</option>
+        <option value="remoto">Remoto</option>
+        <option value="hibrido">Híbrido</option>
+      </select>
+      <button class="boton" type="submit">Buscar</button>
+    </form>
+
+    <div class="lista" id="ofertas"></div>
+  </main>
+
+  <dialog id="ventana">
+    <h3 id="ventana-titulo">Postularme</h3>
+    <p class="meta" id="ventana-empresa"></p>
+    <form method="dialog" id="postulacion">
+      <label>Nombre completo <input class="campo" name="nombre" required></label>
+      <label>Correo <input class="campo" name="correo" type="email" required></label>
+      <div class="acciones">
+        <button class="boton secundario" type="button" id="cancelar">Cancelar</button>
+        <button class="boton" type="submit">Enviar postulación</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/campus.js"></script>
+  <script src="/js/empleos.js"></script>
+</body>
+</html>

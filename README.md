@@ -52,11 +52,31 @@ src/
     empleos/           grupo de Empleos
     login/             grupo de Login
     publicaciones/     grupo de Publicaciones
-public/index.html      página de inicio con los enlaces
+public/                el front "Campus UTAP"
+  index.html           inicio: estado de cada módulo, agenda y ofertas
+  carreras.html        página del grupo 1      (js/carreras.js)
+  empleos.html         página del grupo 3      (js/empleos.js)
+  noticias.html        página del grupo 4      (js/noticias.js)
+  css/campus.css       estilos de todas las páginas
+  js/campus.js         barra, pie y pedir(): el fetch a la API
 scripts/seed-chat.mjs  importa un directorio de estudiantes al chat
 talleres/              talleres del curso
 .vscode/               snippets para codificar más rápido
 ```
+
+## El front: Campus UTAP
+
+Al abrir <http://localhost:3000> aparece el Campus UTAP, el front de la red social. Cada página pide sus datos a la API del módulo con `fetch` (función `pedir()` de `public/js/campus.js`). Si una ruta todavía no existe, la página muestra "Pendiente" y dice qué grupo la construye; cuando el grupo la termina, la sección se llena sola.
+
+| Página | API que usa | Grupo |
+| --- | --- | --- |
+| `/carreras.html` | `GET /api/carreras`, `GET /api/carreras/grupos` | 1 |
+| `/chat/` | la página propia del chat | 2 |
+| `/empleos.html` | `GET /api/empleos`, `POST /api/empleos/:id/postulaciones` | 3 |
+| `/noticias.html` | `GET /api/publicaciones`, `GET /api/noticias/agenda` | 4 |
+| `/login/` | `POST /api/auth/login` | 5 |
+
+Cada grupo edita solo su página (`public/<módulo>.html` y `public/js/<módulo>.js`). El diseño se basa en el Campus UTAP del profesor Julián David Núñez Franco.
 
 ## Reglas para trabajar en el repositorio
 

@@ -138,7 +138,7 @@ El login es el módulo del que dependen todos: el chat, las publicaciones y los 
 
 ## Próxima sesión: su página en el front
 
-La red social va a tener un front común, "Campus UTAP", con una página por módulo. Cada grupo conecta la suya a su API con `fetch` (snippet `utap-fetch`). Para eso su API tiene que responder JSON y estar en la base de datos: es lo que deja listo este taller.
+La red social ya tiene un front común, "Campus UTAP": ábralo en <http://localhost:3000>. Cada módulo tiene su página (`public/carreras.html`, `public/empleos.html`, `public/noticias.html`), que pide los datos a su API con `fetch`. Las secciones que dicen "Pendiente" se llenan solas cuando la ruta existe y responde JSON: es lo que deja listo este taller. La próxima sesión cada grupo mejora su página.
 
 ## Entrega
 

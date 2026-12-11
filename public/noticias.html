@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noticias · Campus UTAP</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=Manrope:wght@600..800&display=swap">
+  <link rel="stylesheet" href="/css/campus.css">
+</head>
+<body data-pagina="noticias">
+  <main class="contenedor">
+    <section class="hero" id="hero">
+      <p class="ceja">Comunicación y calendario institucional</p>
+      <h1>Noticias y agenda</h1>
+      <p>Lo que publica la comunidad de la UTAP y las fechas de eventos, entregas y actividades del campus.</p>
+    </section>
+
+    <div class="columnas">
+      <section>
+        <div class="seccion-titulo">
+          <div><h2>Publicaciones</h2><p>Datos de <code>GET /api/publicaciones</code></p></div>
+          <a class="boton secundario" href="/publicaciones">Publicar</a>
+        </div>
+        <div class="lista" id="publicaciones"></div>
+      </section>
+
+      <aside class="tarjeta">
+        <div class="seccion-titulo"><div><h2 style="font-size:17px">Agenda</h2><p>Datos de <code>GET /api/noticias/agenda</code></p></div></div>
+        <div id="agenda"></div>
+      </aside>
+    </div>
+  </main>
+  <script src="/js/campus.js"></script>
+  <script src="/js/noticias.js"></script>
+</body>
+</html>

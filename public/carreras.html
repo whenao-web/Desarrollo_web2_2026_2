@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carreras y grupos · Campus UTAP</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=Manrope:wght@600..800&display=swap">
+  <link rel="stylesheet" href="/css/campus.css">
+</head>
+<body data-pagina="carreras">
+  <main class="contenedor">
+    <section class="hero" id="hero">
+      <p class="ceja">Programas y comunidades de estudio</p>
+      <h1>Carreras y grupos estudiantiles</h1>
+      <p>Los programas académicos de la UTAP y los grupos donde los estudiantes estudian, investigan y crean proyectos juntos.</p>
+    </section>
+
+    <section style="margin-bottom:36px">
+      <div class="seccion-titulo">
+        <div><h2>Carreras de la UTAP</h2><p>Datos de <code>GET /api/carreras</code></p></div>
+        <span class="etiqueta" id="total-carreras"></span>
+      </div>
+      <div class="filtros" id="niveles"></div>
+      <div class="rejilla" id="carreras"></div>
+    </section>
+
+    <section>
+      <div class="seccion-titulo">
+        <div><h2>Grupos estudiantiles</h2><p>Datos de <code>GET /api/carreras/grupos</code></p></div>
+      </div>
+      <div class="rejilla" id="grupos"></div>
+    </section>
+  </main>
+  <script src="/js/campus.js"></script>
+  <script src="/js/carreras.js"></script>
+</body>
+</html>
