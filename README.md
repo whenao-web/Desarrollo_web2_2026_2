@@ -105,4 +105,4 @@ El [paso a paso del módulo en vivo](docs/live-coding.md) muestra cómo armar un
 
 ## Talleres
 
-- [Taller: integración y asincronía por módulo](talleres/taller-integracion.md)
+- [Taller: integración y asincronía por módulo](talleres/taller-integracion.md) · [en PDF](docs/taller/taller-integracion.pdf)
