@@ -1,25 +1,21 @@
-const fs = require('fs');
-const path = require('path');
+// Controlador de las páginas EJS de /publicaciones (formulario y lista).
+// El modelo ahora usa la base de datos: cada llamada lleva await.
 const Publicacion = require('../modelos/publicacion.modelo');
+const { borrarImagen } = require('../utilidades/imagenes');
 
-function borrarImagen(nombreArchivo) {
-  if (!nombreArchivo) return;
-  fs.unlink(path.join(__dirname, '../publico/subidas', nombreArchivo), () => {});
-}
-
-function dibujarInicio(respuesta, { error = '', valores = {}, estado = 200 } = {}) {
+async function dibujarInicio(respuesta, { error = '', valores = {}, estado = 200 } = {}) {
   respuesta.status(estado).render('inicio', {
-    publicaciones: Publicacion.listarPublicaciones(),
+    publicaciones: await Publicacion.listarPublicaciones(),
     error,
     valores
   });
 }
 
-function mostrarInicio(solicitud, respuesta) {
-  dibujarInicio(respuesta);
+async function mostrarInicio(solicitud, respuesta) {
+  await dibujarInicio(respuesta);
 }
 
-function crearPublicacion(solicitud, respuesta) {
+async function crearPublicacion(solicitud, respuesta) {
   const { titulo, contenido, autor, rol } = solicitud.body;
   const nombreImagen = solicitud.file ? solicitud.file.filename : null;
 
@@ -40,7 +36,7 @@ function crearPublicacion(solicitud, respuesta) {
     });
   }
 
-  Publicacion.crearPublicacion({
+  await Publicacion.crearPublicacion({
     titulo: titulo.trim(),
     contenido: contenido.trim(),
     autor: autor.trim(),
@@ -51,8 +47,9 @@ function crearPublicacion(solicitud, respuesta) {
   respuesta.redirect(solicitud.baseUrl || '/');
 }
 
-function eliminarPublicacion(solicitud, respuesta) {
-  const publicacion = Publicacion.buscarPublicacion(solicitud.params.id);
+async function eliminarPublicacion(solicitud, respuesta) {
+  const id = Number(solicitud.params.id);
+  const publicacion = Number.isInteger(id) ? await Publicacion.buscarPublicacion(id) : undefined;
   if (!publicacion) return respuesta.redirect(solicitud.baseUrl || '/');
 
   // Simulado: solo el autor puede borrar (luego se valida con la sesión real)
@@ -60,8 +57,8 @@ function eliminarPublicacion(solicitud, respuesta) {
     return respuesta.status(403).send('Solo el autor puede eliminar esta publicación');
   }
 
+  await Publicacion.eliminarPublicacion(publicacion.id);
   borrarImagen(publicacion.imagen);
-  Publicacion.eliminarPublicacion(publicacion.id);
   respuesta.redirect(solicitud.baseUrl || '/');
 }
 

@@ -34,7 +34,8 @@ async function crearApp({ io, db }) {
       modulos: {
         carreras: '/api/carreras',
         empleos: '/api/empleos',
-        publicaciones: '/publicaciones (pendiente: /api/publicaciones)',
+        publicaciones: '/api/publicaciones',
+        agenda: '/api/noticias/agenda',
         chat: '/chat/',
         login: '/login/ y /api/auth',
       },
@@ -48,6 +49,8 @@ async function crearApp({ io, db }) {
   app.use('/empleos', express.static(path.join(MODULOS, 'empleos', 'publico')));
 
   app.use('/publicaciones', require('./modulos/publicaciones'));
+  app.use('/api/publicaciones', require('./modulos/publicaciones/api'));
+  app.use('/api/noticias/agenda', require('./modulos/publicaciones/agenda'));
 
   app.use('/login', express.static(path.join(MODULOS, 'login', 'publico')));
 
