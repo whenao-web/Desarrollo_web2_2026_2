@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
-  GENERAL, careerRoom, directRoom, canAccess, deliveryRooms, directPartner
+  GENERAL, careerRoom, directRoom, canAccess, deliveryRooms, directPartner, parseRoom
 } from '../shared/rooms.js'
 
 const ana = { id: 1, careerId: 10 }
@@ -42,4 +42,28 @@ test('un mensaje directo se entrega a la sala privada de cada participante', () 
 test('se obtiene el otro participante de un mensaje directo', () => {
   assert.equal(directPartner(directRoom(1, 2), 1), 2)
   assert.equal(directPartner(GENERAL, 1), null)
+})
+
+test('parseRoom rechaza salas inválidas', () => {
+  assert.equal(parseRoom('secreta'), null)
+  assert.equal(parseRoom(''), null)
+  assert.equal(parseRoom(null), null)
+  assert.equal(parseRoom(undefined), null)
+  assert.equal(parseRoom(42), null)
+  assert.equal(parseRoom('career:abc'), null)
+  assert.equal(parseRoom('career:'), null)
+  assert.equal(parseRoom('career:10x'), null)
+  assert.equal(parseRoom('dm:1'), null)
+  assert.equal(parseRoom('dm:1-x'), null)
+  assert.equal(parseRoom('GENERAL'), null)
+})
+
+test('parseRoom reconoce las salas válidas', () => {
+  assert.deepEqual(parseRoom(GENERAL), { type: 'general' })
+  assert.deepEqual(parseRoom(careerRoom(10)), { type: 'career', careerId: 10 })
+  assert.deepEqual(parseRoom('dm:1-2'), { type: 'direct', userIds: [1, 2] })
+})
+
+test('un mensaje a una sala de carrera se entrega a esa sala', () => {
+  assert.deepEqual(deliveryRooms(careerRoom(10)), [careerRoom(10)])
 })

@@ -56,6 +56,8 @@ async function crearApp({ io, db }) {
   app.get('/chat', (req, res) => res.redirect('/chat/'));
   app.use('/chat', await createChat({ io, db }));
 
+  app.use('/api/eventos', require('./modulos/eventos'));
+
   // ---- Cierre: siempre al final -------------------------------------------
   app.use(rutaNoEncontrada);
   app.use(manejadorErrores);
