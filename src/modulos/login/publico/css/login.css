@@ -320,3 +320,10 @@ body {
     text-align: center;
   }
 }
+
+.footer-note:hover { text-decoration: underline; }
+.login-form label { font-size: .9rem; }
+#password { padding-right: 86px; }
+#confirm { margin-top: 10px; }
+button:disabled { opacity: .65; cursor: wait; }
+.form-feedback.error { color: #ffd9d9; background: #49252b; border-color: #b65e6b; }

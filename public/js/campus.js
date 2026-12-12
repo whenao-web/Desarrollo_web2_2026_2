@@ -5,6 +5,8 @@
 // - Mensajes de estado: cargando, pendiente y error.
 
 const ICONOS = {
+  persona: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>',
+  puerta: '<path d="M3 21h4V4l9-2v20l-9-1M16 4h4v17h2M12 12v1"/>',
   inicio: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
   carreras: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',
   chat: '<path d="M4 5h16v11H9l-5 4z"/>',
@@ -112,7 +114,17 @@ function pintarMarco() {
   ).join('');
 
   const cuenta = usuario
-    ? `<div class="usuario"><span class="avatar">${escapar(usuario.name.charAt(0))}</span>${escapar(usuario.name.split(' ')[0])}</div>`
+    ? `<div class="perfil">
+        <button type="button" class="usuario" aria-expanded="false" aria-controls="opciones-cuenta">
+          <span class="avatar" aria-hidden="true">${escapar(usuario.name.charAt(0))}</span>
+          ${escapar(usuario.name.split(' ')[0])}
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="opciones-cuenta" hidden>
+          <button type="button" data-destino="/login/">${icono('persona')}Cambiar cuenta</button>
+          <button type="button" data-destino="/" class="salir">${icono('puerta')}Cerrar sesión</button>
+        </div>
+      </div>`
     : `<a class="boton secundario" href="/login/">${icono('login')}Ingresar</a>`;
 
   document.body.insertAdjacentHTML('afterbegin', `
@@ -133,4 +145,46 @@ function pintarMarco() {
     </footer>`);
 }
 
+function prepararPerfil() {
+  const perfil = document.querySelector('.topbar .perfil');
+  if (!perfil) return;
+  const boton = perfil.querySelector('.usuario');
+  const opciones = perfil.querySelector('#opciones-cuenta');
+  function abrir(visible) {
+    opciones.hidden = !visible;
+    boton.setAttribute('aria-expanded', String(visible));
+  }
+  boton.onclick = () => abrir(opciones.hidden);
+  document.addEventListener('click', e => {
+    if (!perfil.contains(e.target)) abrir(false);
+  });
+  perfil.addEventListener('focusout', e => {
+    if (e.relatedTarget && !perfil.contains(e.relatedTarget)) abrir(false);
+  });
+  perfil.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      abrir(false);
+      boton.focus();
+    }
+  });
+  opciones.onclick = async e => {
+    const accion = e.target.closest('[data-destino]');
+    if (!accion) return;
+    opciones.querySelectorAll('button').forEach(b => b.disabled = true);
+    const token = sessionStorage.getItem('utap-token');
+    if (token) {
+      await pedir('/api/auth/logout', {
+        method: 'POST', headers: { Authorization: 'Bearer ' + token }
+      });
+    }
+    sessionStorage.removeItem('utap-token');
+    sessionStorage.removeItem('utap-chat-user');
+    location.replace(accion.dataset.destino);
+  };
+}
+
 pintarMarco();
+prepararPerfil();
+window.addEventListener('pageshow', e => {
+  if (e.persisted) location.reload();
+});

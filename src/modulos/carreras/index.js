@@ -1,21 +1,13 @@
-// Módulo de carreras (grupo de Carreras). Se monta en /api/carreras.
-// Viene del repositorio CARRERAS: se conservan sus archivos y su estructura.
-const express = require("express");
-
-const CareerMemoryRepository = require("./controller/career-memory-repository.js");
+// Módulo de carreras y grupos estudiantiles (grupo 1). Se monta en /api/carreras.
+// Los datos se guardan en la base de datos del proyecto (src/db.js).
+// Los errores (ErrorHttp) los responde el manejador central de src/compartido/errores.js.
+const CareerSqlRepository = require("./repositories/career-sql-repository.js");
+const GroupSqlRepository = require("./repositories/group-sql-repository.js");
 const createCareerRouter = require("./routes/careers.js");
-const validateCareer = require("./middleware/validate-career.js");
-const errorHandler = require("./middleware/error-handler.js");
 
-const router = express.Router();
+// El router recibe los repositorios por parámetro: pasar de memoria a la base de datos
+// fue cambiar CareerMemoryRepository por CareerSqlRepository en esta línea.
+const careerRepository = new CareerSqlRepository();
+const groupRepository = new GroupSqlRepository();
 
-// Una sola instancia guarda las carreras mientras el servidor esté encendido.
-const careerRepository = new CareerMemoryRepository();
-
-// Antes de llegar al router de carreras pasa por el middleware validateCareer.
-router.use("/", validateCareer, createCareerRouter({ careerRepository }));
-
-// Los errores de este módulo se responden con su propio formato.
-router.use(errorHandler);
-
-module.exports = router;
+module.exports = createCareerRouter({ careerRepository, groupRepository });

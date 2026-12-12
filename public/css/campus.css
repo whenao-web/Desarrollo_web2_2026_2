@@ -225,3 +225,32 @@ dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 13px;
   .usuario { margin-left: auto; }
   .hero h1 { font-size: 25px; }
 }
+
+.perfil { position: relative; margin-left: auto; }
+.perfil button { font-family: inherit; cursor: pointer; color: var(--azul); }
+.perfil .usuario {
+  border: 1px solid var(--borde); background: var(--tarjeta);
+  border-radius: 999px; padding: 4px 12px 4px 4px; gap: 8px;
+}
+.perfil .usuario:hover, .perfil .usuario[aria-expanded="true"] { background: var(--suave); }
+.usuario[aria-expanded="true"] svg { transform: rotate(180deg); }
+#opciones-cuenta {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  width: min(176px, 85vw); padding: 5px;
+  border-radius: 12px; border: 1px solid var(--borde);
+  background: var(--tarjeta); box-shadow: 0 6px 20px #1027511a;
+}
+#opciones-cuenta button {
+  display: flex; align-items: center; gap: 9px;
+  width: 100%; min-height: 38px; padding: 8px 10px;
+  font-size: 14px; font-weight: 600; color: var(--tinta);
+  border-radius: 7px; border: 0; background: transparent;
+}
+#opciones-cuenta .salir { color: #c52534; }
+#opciones-cuenta button:hover { background: var(--fondo-2); }
+#opciones-cuenta .salir:hover { background: #fff1f2; }
+#opciones-cuenta button:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 380px) {
+  .topbar-interior { padding-inline: 12px; }
+  .perfil .usuario { gap: 4px; padding-right: 6px; }
+}
