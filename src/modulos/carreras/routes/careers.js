@@ -25,6 +25,7 @@ function createCareerRouter({ careerRepository, groupRepository }) {
   router.get("/grupos", grupos.listar);
   router.post("/grupos", validateGroup, grupos.crear);
   router.post("/grupos/:id/unirse", validateMember, grupos.unirse);
+  router.delete("/grupos/:id", grupos.eliminar);
 
   router.get("/nombre/:nombre", carreras.buscarPorNombre);
   router.get("/nivel/:nivel", carreras.buscarPorNivel);

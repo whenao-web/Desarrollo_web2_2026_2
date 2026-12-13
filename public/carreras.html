@@ -27,10 +27,42 @@
     <section>
       <div class="seccion-titulo">
         <div><h2>Grupos estudiantiles</h2><p>Datos de <code>GET /api/carreras/grupos</code></p></div>
+        <button class="boton" id="crear-grupo">Crear grupo</button>
       </div>
       <div class="rejilla" id="grupos"></div>
     </section>
   </main>
+
+  <dialog id="ventana-grupo">
+    <h3>Crear grupo estudiantil</h3>
+    <p class="meta">Se guarda con <code>POST /api/carreras/grupos</code></p>
+    <form method="dialog" id="form-grupo">
+      <label>Nombre del grupo <input class="campo" name="nombre" required></label>
+      <label>Descripción <input class="campo" name="descripcion"></label>
+      <label>Carrera
+        <select class="campo" name="carrera_id">
+          <option value="">Sin carrera</option>
+        </select>
+      </label>
+      <div class="acciones">
+        <button class="boton secundario" type="button" data-cerrar>Cancelar</button>
+        <button class="boton" type="submit">Crear grupo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="ventana-unirse">
+    <h3 id="unirse-titulo">Unirme al grupo</h3>
+    <p class="meta">Se guarda con <code>POST /api/carreras/grupos/:id/unirse</code></p>
+    <p id="unirse-usuario"></p>
+    <form method="dialog" id="form-unirse">
+      <label>Correo <input class="campo" name="correo" type="email" required></label>
+      <div class="acciones">
+        <button class="boton secundario" type="button" data-cerrar>Cancelar</button>
+        <button class="boton" type="submit">Unirme</button>
+      </div>
+    </form>
+  </dialog>
   <script src="/js/campus.js"></script>
   <script src="/js/carreras.js"></script>
 </body>

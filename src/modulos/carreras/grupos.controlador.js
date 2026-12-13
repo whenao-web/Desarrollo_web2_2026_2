@@ -15,7 +15,7 @@ function createGroupController({ groupRepository, careerRepository }) {
   async function crear(req, res) {
     const { carrera_id } = req.body;
     if (carrera_id != null && !(await careerRepository.getById(carrera_id))) {
-      throw new ErrorHttp(400, "Datos inválidos", [`No existe una carrera con el id ${carrera_id}`]);
+      throw new ErrorHttp(404, "Carrera no encontrada");
     }
     res.status(201).json(await groupRepository.create(req.body));
   }
@@ -36,7 +36,16 @@ function createGroupController({ groupRepository, careerRepository }) {
     res.status(201).json({ grupo_id: grupo.id, correo });
   }
 
-  return { listar, crear, unirse };
+  // 204: se borró y no hay nada que devolver.
+  async function eliminar(req, res) {
+    const borrado = await groupRepository.delete(Number(req.params.id));
+    if (!borrado) {
+      throw new ErrorHttp(404, "Grupo no encontrado");
+    }
+    res.status(204).end();
+  }
+
+  return { listar, crear, unirse, eliminar };
 }
 
 module.exports = createGroupController;
