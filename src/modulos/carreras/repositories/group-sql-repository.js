@@ -21,9 +21,17 @@ async function createTables() {
 const tablesReady = createTables();
 
 class GroupSqlRepository {
+  // Cada grupo trae el nombre de su carrera y cuántos miembros tiene.
+  // LEFT JOIN: también salen los grupos sin carrera o sin miembros.
   async getAll() {
     await tablesReady;
-    const { rows } = await db.execute("SELECT * FROM grupos ORDER BY id");
+    const { rows } = await db.execute(`SELECT g.id, g.nombre, g.descripcion, g.carrera_id,
+        c.nombre AS carrera, COUNT(m.correo) AS miembros
+      FROM grupos g
+      LEFT JOIN carreras c ON c.id = g.carrera_id
+      LEFT JOIN grupo_miembros m ON m.grupo_id = g.id
+      GROUP BY g.id
+      ORDER BY g.id`);
     return rows;
   }
 
@@ -64,6 +72,22 @@ class GroupSqlRepository {
       args: [groupId, correo],
     });
     return rowsAffected === 1;
+  }
+
+  // Borra el grupo con sus miembros. Devuelve false si el grupo no existía.
+  // Van juntos en un batch: se borran los dos o ninguno.
+  async delete(id) {
+    await tablesReady;
+    if (!Number.isInteger(id)) return false;
+
+    const [, grupo] = await db.batch(
+      [
+        { sql: "DELETE FROM grupo_miembros WHERE grupo_id = ?", args: [id] },
+        { sql: "DELETE FROM grupos WHERE id = ?", args: [id] },
+      ],
+      "write"
+    );
+    return grupo.rowsAffected === 1;
   }
 }
 
