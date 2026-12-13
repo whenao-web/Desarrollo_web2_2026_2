@@ -51,5 +51,17 @@ export const registerChatSocket = (chat, { users, messages }) => {
       chat.to(deliveryRooms(room)).emit('message', { ...message, user })
       return { ok: true }
     }))
+
+    // solo el autor puede borrar; el servidor lo comprueba en la consulta
+    socket.on('delete', respond(async (data) => {
+      const id = Number(data?.id)
+      if (!Number.isInteger(id)) return { error: 'Mensaje no válido' }
+
+      const room = await messages.deleteOwn({ id, userId: user.id })
+      if (!room) return { error: 'No puedes borrar este mensaje' }
+
+      chat.to(deliveryRooms(room)).emit('message-deleted', { id, room })
+      return { ok: true }
+    }))
   })
 }

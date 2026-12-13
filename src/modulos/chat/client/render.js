@@ -10,8 +10,9 @@ const element = (tag, className, text) => {
   return node
 }
 
-export const renderMessage = (message, { own, showAuthor }) => {
+export const renderMessage = (message, { own, showAuthor, onDelete }) => {
   const item = element('li', own ? 'message message--own' : 'message')
+  item.dataset.id = String(message.id)
 
   if (showAuthor && !own) item.append(element('span', 'message__author', message.user.name))
   item.append(element('p', null, message.content))
@@ -19,6 +20,13 @@ export const renderMessage = (message, { own, showAuthor }) => {
   const time = element('time', null, timeFormat.format(new Date(message.createdAt)))
   time.dateTime = message.createdAt
   item.append(time)
+
+  if (own && onDelete) {
+    const button = element('button', 'message__delete', 'Borrar')
+    button.type = 'button'
+    button.addEventListener('click', onDelete)
+    item.append(button)
+  }
 
   return item
 }

@@ -1,6 +1,6 @@
 // el cliente de socket.io lo sirve el mismo servidor, asi las versiones siempre coinciden
 import { io } from '/socket.io/socket.io.esm.min.js'
-import { GENERAL, careerRoom, directRoom } from './shared/rooms.js'
+import { GENERAL, careerRoom, directRoom, esAutor } from './shared/rooms.js'
 import { getUser, login, logout } from './session.js'
 import { renderMessage, renderConversationItem, renderEmpty } from './render.js'
 import { setupEmojiPicker } from './emoji-picker.js'
@@ -66,10 +66,11 @@ function startChat () {
   // --- conversacion abierta ---
 
   const showMessage = (message) => {
-    const own = message.user.id === me.id
+    const own = esAutor(message.user.id, me.id)
     const showAuthor = conversations.get(message.room).kind === 'channel' // en privado ya se sabe quien es
+    const onDelete = () => socket.emit('delete', { id: message.id }, ({ error }) => error && alert(error))
     messagesList.querySelector('.empty')?.remove()
-    messagesList.append(renderMessage(message, { own, showAuthor }))
+    messagesList.append(renderMessage(message, { own, showAuthor, onDelete }))
     messagesList.scrollTop = messagesList.scrollHeight
   }
 
@@ -112,6 +113,12 @@ function startChat () {
       conversations.get(message.room).unread++
       renderSidebar()
     }
+  })
+
+  // un mensaje borrado por su autor desaparece para todos en la sala
+  socket.on('message-deleted', ({ id, room }) => {
+    if (room !== activeRoom) return
+    messagesList.querySelector(`[data-id="${Number(id)}"]`)?.remove()
   })
 
   // si se cayo la conexion (ej: reiniciaron el servidor) recargo lo que me perdi

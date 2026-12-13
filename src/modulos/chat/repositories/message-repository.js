@@ -55,5 +55,14 @@ export const createMessageRepository = (db) => ({
       args: [id, id]
     })
     return rows.map(row => row.room)
+  },
+
+  // borra el mensaje solo si lo escribio ese usuario; devuelve su sala, o null si no se borro
+  async deleteOwn ({ id, userId }) {
+    const { rows } = await db.execute({
+      sql: 'DELETE FROM chat_messages WHERE id = ? AND user_id = ? RETURNING room',
+      args: [id, userId]
+    })
+    return rows[0]?.room ?? null
   }
 })
