@@ -9,6 +9,8 @@ import { createUserRepository } from './repositories/user-repository.js'
 import { createMessageRepository } from './repositories/message-repository.js'
 import { registerChatSocket } from './chat-socket.js'
 import { createChatApi } from './chat-api.js'
+// las sesiones las crea el login del grupo 5 (/api/auth); solo las leemos para saber quien es quien
+import createAuthRepository from '../auth/repositorio.js'
 
 const root = import.meta.dirname
 
@@ -26,7 +28,8 @@ export const createChat = async ({ io, db }) => {
   }
 
   // namespace propio para no chocar con lo que hagan los demas grupos
-  registerChatSocket(io.of('/chat'), { users, messages })
+  const sessions = createAuthRepository(db)
+  registerChatSocket(io.of('/chat'), { users, messages, sessions })
 
   const router = express.Router()
   router.use('/api', createChatApi(users))

@@ -15,13 +15,23 @@ export const renderMessage = (message, { own, showAuthor, onDelete }) => {
   item.dataset.id = String(message.id)
 
   if (showAuthor && !own) item.append(element('span', 'message__author', message.user.name))
-  item.append(element('p', null, message.content))
+
+  // como en WhatsApp: la burbuja se queda pero avisa que se borro
+  if (message.deleted) {
+    item.classList.add('message--deleted')
+    const notice = element('p', 'message__deleted')
+    notice.append(element('span', null, '🚫'), own ? 'Eliminaste este mensaje' : 'Se eliminó este mensaje')
+    notice.firstChild.setAttribute('aria-hidden', 'true')
+    item.append(notice)
+  } else {
+    item.append(element('p', null, message.content))
+  }
 
   const time = element('time', null, timeFormat.format(new Date(message.createdAt)))
   time.dateTime = message.createdAt
   item.append(time)
 
-  if (own && onDelete) {
+  if (own && onDelete && !message.deleted) {
     const button = element('button', 'message__delete', 'Borrar')
     button.type = 'button'
     button.addEventListener('click', onDelete)

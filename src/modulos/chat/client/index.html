@@ -20,8 +20,20 @@
     <aside class="sidebar">
       <header class="card__header">
         <img class="card__logo" src="img/logo-utap.png" alt="UTAP" width="161" height="37">
-        <a href="/" class="button button--ghost">Campus</a>
-        <button type="button" id="logout" class="button button--ghost">Salir</button>
+        <div class="card__actions">
+          <a href="/" class="button button--ghost" title="Volver al Campus">
+            <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10" />
+            </svg>
+            Campus
+          </a>
+          <button type="button" id="logout" class="button button--ghost" title="Cerrar sesión">
+            <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H8" />
+            </svg>
+            Salir
+          </button>
+        </div>
       </header>
 
       <p class="sidebar__user">
@@ -67,6 +79,22 @@
       </form>
     </section>
   </main>
+
+  <!-- Confirmación para borrar un mensaje (reemplaza al confirm() del navegador) -->
+  <dialog id="confirm-delete" class="dialog" aria-labelledby="confirm-delete-title"
+    aria-describedby="confirm-delete-text">
+    <form method="dialog" class="dialog__body">
+      <span class="dialog__icon" aria-hidden="true">🗑️</span>
+      <h2 id="confirm-delete-title" class="dialog__title">¿Eliminar este mensaje?</h2>
+      <p id="confirm-delete-text" class="dialog__text">
+        Se eliminará para todos en la conversación y no se puede deshacer.
+      </p>
+      <div class="dialog__actions">
+        <button value="cancel" class="button button--secondary" autofocus>Cancelar</button>
+        <button value="ok" class="button button--danger">Eliminar</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 
 </html>
