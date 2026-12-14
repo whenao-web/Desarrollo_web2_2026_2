@@ -122,7 +122,7 @@ function pintarMarco() {
         </button>
         <div id="opciones-cuenta" hidden>
           <button type="button" data-destino="/login/">${icono('persona')}Cambiar cuenta</button>
-          <button type="button" data-destino="/" class="salir">${icono('puerta')}Cerrar sesión</button>
+          <button type="button" data-destino="/login/" class="salir">${icono('puerta')}Salir</button>
         </div>
       </div>`
     : `<a class="boton secundario" href="/login/">${icono('login')}Ingresar</a>`;
