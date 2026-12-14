@@ -44,6 +44,9 @@ export const deliveryRooms = (room) => {
   return parsed?.type === 'direct' ? parsed.userIds.map(userRoom) : [room]
 }
 
+// solo el autor de un mensaje puede borrarlo
+export const esAutor = (messageUserId, userId) => Number(messageUserId) === Number(userId)
+
 export const directPartner = (room, userId) => {
   const parsed = parseRoom(room)
   if (parsed?.type !== 'direct') return null

@@ -17,6 +17,9 @@ export const getUser = () => {
   }
 }
 
+// el servidor del chat reconoce al usuario por este token, no por el id que diga el navegador
+export const getToken = () => sessionStorage.getItem(TOKEN_KEY)
+
 // sin sesion no hay chat: se va a la pagina de login del grupo 5
 export const login = () => location.replace(LOGIN_PAGE)
 

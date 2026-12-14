@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
-  GENERAL, careerRoom, directRoom, canAccess, deliveryRooms, directPartner, parseRoom
+  GENERAL, careerRoom, directRoom, canAccess, deliveryRooms, directPartner, parseRoom, esAutor
 } from '../shared/rooms.js'
 
 const ana = { id: 1, careerId: 10 }
@@ -56,4 +56,20 @@ test('parseRoom rechaza o devuelve null en salas inválidas', () => {
   assert.equal(parseRoom('secreta'), null)
   assert.equal(parseRoom('dm:1:1'), null)
   assert.equal(parseRoom('career:abc'), null)
+  assert.equal(parseRoom('career:'), null)
+  assert.equal(parseRoom('dm:1'), null)
+  assert.equal(parseRoom('GENERAL'), null)
+})
+
+test('parseRoom reconoce las salas válidas', () => {
+  assert.deepEqual(parseRoom(GENERAL), { type: 'general' })
+  assert.deepEqual(parseRoom(careerRoom(10)), { type: 'career', careerId: 10 })
+  assert.deepEqual(parseRoom('dm:1-2'), { type: 'direct', userIds: [1, 2] })
+})
+
+test('solo el autor de un mensaje puede borrarlo', () => {
+  assert.equal(esAutor(1, 1), true)
+  assert.equal(esAutor('1', 1), true)
+  assert.equal(esAutor(2, 1), false)
+  assert.equal(esAutor(undefined, 1), false)
 })

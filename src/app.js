@@ -60,6 +60,8 @@ async function crearApp({ io, db }) {
   app.use('/chat', await createChat({ io, db }));
   app.use('/api/auth', await require('./modulos/auth').crearAuth(db));
 
+  app.use('/api/eventos', require('./modulos/eventos'));
+
   // ---- Cierre: siempre al final -------------------------------------------
   app.use(rutaNoEncontrada);
   app.use(manejadorErrores);

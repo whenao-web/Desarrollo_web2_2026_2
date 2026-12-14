@@ -11,10 +11,17 @@ export const createMessageRepository = (db) => ({
         room TEXT NOT NULL,
         user_id INTEGER NOT NULL REFERENCES users(id),
         content TEXT NOT NULL,
-        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        deleted_at TEXT
       )`,
       'CREATE INDEX IF NOT EXISTS idx_chat_messages_room ON chat_messages (room, id)'
     ], 'write')
+
+    // las bases creadas antes de poder borrar no tienen la columna: se la agregamos
+    const { rows } = await db.execute('PRAGMA table_info(chat_messages)')
+    if (!rows.some(row => row.name === 'deleted_at')) {
+      await db.execute('ALTER TABLE chat_messages ADD COLUMN deleted_at TEXT')
+    }
   },
 
   async save ({ room, userId, content }) {
@@ -28,7 +35,7 @@ export const createMessageRepository = (db) => ({
   // los ultimos 50 de una conversacion, del mas viejo al mas nuevo
   async findByRoom (room) {
     const { rows } = await db.execute({
-      sql: `SELECT m.id, m.content, m.created_at, u.id AS user_id, u.name AS user_name
+      sql: `SELECT m.id, m.content, m.created_at, m.deleted_at, u.id AS user_id, u.name AS user_name
             FROM chat_messages m JOIN users u ON u.id = m.user_id
             WHERE m.room = ?
             ORDER BY m.id DESC LIMIT 50`,
@@ -39,6 +46,7 @@ export const createMessageRepository = (db) => ({
       room,
       content: row.content,
       createdAt: toIso(row.created_at),
+      deleted: row.deleted_at !== null,
       user: { id: Number(row.user_id), name: row.user_name }
     }))
   },
@@ -55,5 +63,18 @@ export const createMessageRepository = (db) => ({
       args: [id, id]
     })
     return rows.map(row => row.room)
+  },
+
+  // borrado "tipo WhatsApp": el mensaje se queda en la conversacion marcado como eliminado,
+  // pero su texto se borra de la base. Solo si lo escribio ese usuario.
+  // Devuelve su sala, o null si no se borro
+  async deleteOwn ({ id, userId }) {
+    const { rows } = await db.execute({
+      sql: `UPDATE chat_messages SET content = '', deleted_at = datetime('now')
+            WHERE id = ? AND user_id = ? AND deleted_at IS NULL
+            RETURNING room`,
+      args: [id, userId]
+    })
+    return rows[0]?.room ?? null
   }
 })
