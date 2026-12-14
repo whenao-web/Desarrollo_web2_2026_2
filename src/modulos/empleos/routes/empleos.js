@@ -51,7 +51,7 @@ router.post("/", validarEmpleo, async (req, res) => {
 
 
 // PUT /api/empleos/:id -> editar una oferta
-router.put("/:id", async (req, res) => {
+router.put("/:id", validarEmpleo, async (req, res) => {
   await buscarEmpleoOFallar(req.params.id);
   res.status(200).json(await empleoService.actualizar(req.params.id, req.body ?? {}));
 });
