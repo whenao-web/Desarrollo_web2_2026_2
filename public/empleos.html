@@ -15,9 +15,13 @@
       <p>Prácticas, monitorías y ofertas de trabajo para estudiantes y egresados de la UTAP. Postúlese en línea.</p>
     </section>
 
+
     <div class="seccion-titulo">
       <div><h2>Ofertas</h2><p>Datos de <code>GET /api/empleos</code></p></div>
-      <span class="etiqueta" id="total"></span>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span class="etiqueta" id="total"></span>
+        <button class="boton" type="button" id="publicar">Publicar oferta</button>
+      </div>
     </div>
 
     <form class="filtros" id="filtros">
@@ -27,6 +31,7 @@
         <option value="practica">Práctica</option>
         <option value="empleo">Empleo</option>
         <option value="monitoria">Monitoría</option>
+
         <option value="pasantia">Pasantía</option>
       </select>
       <select class="campo" name="modalidad" aria-label="Modalidad">
@@ -35,23 +40,84 @@
         <option value="remoto">Remoto</option>
         <option value="hibrido">Híbrido</option>
       </select>
+      <select class="campo" name="programa" aria-label="Programa" id="filtro-programa">
+        <option value="">Todos los programas</option>
+      </select>
       <button class="boton" type="submit">Buscar</button>
     </form>
 
     <div class="lista" id="ofertas"></div>
   </main>
 
+
+  <!-- Postularse (usa el usuario con sesión) -->
   <dialog id="ventana">
     <h3 id="ventana-titulo">Postularme</h3>
     <p class="meta" id="ventana-empresa"></p>
-    <form method="dialog" id="postulacion">
-      <label>Nombre completo <input class="campo" name="nombre" required></label>
-      <label>Correo <input class="campo" name="correo" type="email" required></label>
+    <form method="dialog" id="postulacion" novalidate>
+      <label>Nombre (de su sesión) <input class="campo" name="nombre" readonly></label>
+      <label>Correo de contacto <input class="campo" name="correo" type="email" placeholder="nombre@correo.com"></label>
+      <div id="postulacion-errores"></div>
       <div class="acciones">
         <button class="boton secundario" type="button" id="cancelar">Cancelar</button>
         <button class="boton" type="submit">Enviar postulación</button>
       </div>
     </form>
+  </dialog>
+
+
+  <!-- Publicar o editar una oferta -->
+  <dialog id="ventana-oferta">
+    <h3 id="oferta-titulo">Publicar oferta</h3>
+    <form method="dialog" id="form-oferta" novalidate>
+      <label>Cargo <input class="campo" name="titulo" placeholder="Ej: Practicante de desarrollo web"></label>
+      <label>Empresa <input class="campo" name="empresa" placeholder="Ej: TecnoCali S.A.S."></label>
+      <label>Descripción <textarea class="campo" name="descripcion" rows="3" placeholder="Funciones y requisitos"></textarea></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <label style="flex:1">Tipo
+          <select class="campo" name="tipo">
+            <option value="practica">Práctica</option>
+            <option value="empleo">Empleo</option>
+            <option value="monitoria">Monitoría</option>
+            <option value="pasantia">Pasantía</option>
+          </select>
+        </label>
+
+        <label style="flex:1">Modalidad
+          <select class="campo" name="modalidad">
+            <option value="presencial">Presencial</option>
+            <option value="remoto">Remoto</option>
+            <option value="hibrido">Híbrido</option>
+          </select>
+        </label>
+      </div>
+      <label>Programa
+        <select class="campo" name="programa" id="oferta-programa">
+          <option value="Todos">Todos los programas</option>
+        </select>
+      </label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <label style="flex:1">Ciudad <input class="campo" name="ciudad" value="Cali"></label>
+        <label style="flex:1">Salario (0 = a convenir) <input class="campo" name="salario" type="number" min="0" value="0"></label>
+
+      </div>
+      <label>Contacto <input class="campo" name="contacto" placeholder="Correo o teléfono"></label>
+      <div id="oferta-errores"></div>
+      <div class="acciones">
+        <button class="boton secundario" type="button" id="cancelar-oferta">Cancelar</button>
+        <button class="boton" type="submit" id="guardar-oferta">Publicar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Quiénes se postularon -->
+  <dialog id="ventana-postulados">
+    <h3 id="postulados-titulo">Postulaciones</h3>
+    <div id="postulados" style="margin-top:12px;min-width:min(420px,80vw)"></div>
+    <div class="acciones">
+      <button class="boton secundario" type="button" id="cerrar-postulados">Cerrar</button>
+
+    </div>
   </dialog>
 
   <script src="/js/campus.js"></script>
