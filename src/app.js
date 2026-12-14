@@ -24,7 +24,7 @@ async function crearApp({ io, db }) {
   app.use(cors());
   app.use(express.json());
 
-  // Portal con los enlaces a cada módulo
+  // El front "Campus UTAP" (public/): una página por módulo
   app.use(express.static(path.join(__dirname, '..', 'public')));
 
   // Bienvenida de la API: lista lo que ofrece cada módulo
@@ -34,9 +34,10 @@ async function crearApp({ io, db }) {
       modulos: {
         carreras: '/api/carreras',
         empleos: '/api/empleos',
-        publicaciones: '/publicaciones',
+        publicaciones: '/api/publicaciones',
+        agenda: '/api/noticias/agenda',
         chat: '/chat/',
-        login: '/login/ (pendiente: /api/auth)',
+        login: '/login/ y /api/auth',
       },
     });
   });
@@ -48,6 +49,8 @@ async function crearApp({ io, db }) {
   app.use('/empleos', express.static(path.join(MODULOS, 'empleos', 'publico')));
 
   app.use('/publicaciones', require('./modulos/publicaciones'));
+  app.use('/api/publicaciones', require('./modulos/publicaciones/api'));
+  app.use('/api/noticias/agenda', require('./modulos/publicaciones/agenda'));
 
   app.use('/login', express.static(path.join(MODULOS, 'login', 'publico')));
 
@@ -55,6 +58,7 @@ async function crearApp({ io, db }) {
   const { createChat } = await import('./modulos/chat/index.js');
   app.get('/chat', (req, res) => res.redirect('/chat/'));
   app.use('/chat', await createChat({ io, db }));
+  app.use('/api/auth', await require('./modulos/auth').crearAuth(db));
 
   // ---- Cierre: siempre al final -------------------------------------------
   app.use(rutaNoEncontrada);

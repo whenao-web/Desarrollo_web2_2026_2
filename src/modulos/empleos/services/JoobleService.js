@@ -1,5 +1,5 @@
 // Trae ofertas reales desde la API de Jooble (agrega ofertas de muchos portales de empleo)
-// y las guarda en EmpleoService. La clave va en la variable de entorno JOOBLE_API_KEY.
+// y las guarda en la base de datos con EmpleoService. La clave va en la variable de entorno JOOBLE_API_KEY.
 // Pedir clave gratis en: https://jooble.org/api/about
 
 const empleoService = require("./EmpleoService");
@@ -14,9 +14,10 @@ const leerSalario = (texto = "") => {
 };
 
 const detectarTipo = (titulo = "") => {
+
   const t = titulo.toLowerCase();
   if (t.includes("pasant")) return "pasantia";
-  if (t.includes("pr\u00e1ctic") || t.includes("practic") || t.includes("aprendiz")) return "practica";
+  if (t.includes("práctic") || t.includes("practic") || t.includes("aprendiz")) return "practica";
   return "empleo";
 };
 
@@ -30,6 +31,7 @@ class JoobleService {
     for (const host of ["co.jooble.org", "jooble.org"]) {
       respuesta = await fetch(`https://${host}/api/${clave}`, {
         method: "POST",
+
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ keywords: q || "practicante", location: ciudad || "Cali" }),
       });
@@ -42,10 +44,11 @@ class JoobleService {
 
     let nuevas = 0;
     for (const oferta of jobs) {
-      // Evita duplicar si ya se import\u00f3 antes
-      if (empleoService.empleos.some((e) => e.url && e.url === oferta.link)) continue;
+      // Evita duplicar si ya se importó antes
+      if (await empleoService.existeUrl(oferta.link)) continue;
 
-      empleoService.crear({
+      await empleoService.crear({
+
         titulo: quitarHtml(oferta.title),
         empresa: oferta.company || "Empresa no indicada",
         descripcion: quitarHtml(oferta.snippet) || "Ver detalle en la oferta original",
@@ -62,5 +65,6 @@ class JoobleService {
     return { encontradas: jobs.length, importadas: nuevas };
   }
 }
+
 
 module.exports = new JoobleService();

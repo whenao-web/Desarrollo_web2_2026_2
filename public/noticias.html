@@ -6,6 +6,20 @@
   <title>Noticias · Campus UTAP</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=Manrope:wght@600..800&display=swap">
   <link rel="stylesheet" href="/css/campus.css">
+  <style>
+    /* Estilos propios de la página de noticias (grupo 4) */
+    [hidden] { display: none !important; } /* que hidden le gane a display:flex */
+    .formulario { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .formulario textarea { font: inherit; resize: vertical; }
+    .formulario .fila { display: flex; gap: 10px; }
+    .formulario .fila > * { flex: 1; }
+    .formulario .archivo { font-size: 13px; color: var(--tinta-suave); display: flex; flex-direction: column; gap: 4px; }
+    .error-formulario { color: var(--peligro); background: var(--peligro-fondo); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+    .cabeza-publicacion { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+    .boton.peligro { background: var(--tarjeta); color: var(--peligro); border: 1px solid #f3b4ad; padding: 6px 14px; font-size: 13px; }
+    .boton.peligro:hover { background: var(--peligro-fondo); }
+    .mini .cancelar { margin-left: auto; padding: 4px 10px; font-size: 12px; }
+  </style>
 </head>
 <body data-pagina="noticias">
   <main class="contenedor">
@@ -19,14 +33,49 @@
       <section>
         <div class="seccion-titulo">
           <div><h2>Publicaciones</h2><p>Datos de <code>GET /api/publicaciones</code></p></div>
-          <a class="boton secundario" href="/publicaciones">Publicar</a>
         </div>
+
+        <!-- Publicar: el autor es el usuario con sesión. Sin sesión se muestra el enlace a /login/ -->
+        <div class="tarjeta" style="margin-bottom:14px">
+          <h3>Publicar una noticia</h3>
+          <div id="publicar-sin-sesion" hidden>
+            <p>Inicia sesión para publicar en el Campus.</p>
+            <a class="boton" href="/login/" style="margin-top:10px">Ingresar para publicar</a>
+          </div>
+          <form id="formulario-publicacion" class="formulario" hidden>
+            <p class="meta" id="publicando-como"></p>
+            <input class="campo" name="titulo" placeholder="Título" maxlength="120" required>
+            <textarea class="campo" name="contenido" rows="3" placeholder="¿Qué quieres compartir con la universidad?" required></textarea>
+            <label class="archivo">Imagen opcional (JPG, PNG o WEBP, máximo 5 MB)
+              <input type="file" name="imagen" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <p class="error-formulario" id="error-publicacion" role="alert" hidden></p>
+            <div class="acciones"><button class="boton" type="submit">Publicar</button></div>
+          </form>
+        </div>
+
         <div class="lista" id="publicaciones"></div>
       </section>
 
       <aside class="tarjeta">
         <div class="seccion-titulo"><div><h2 style="font-size:17px">Agenda</h2><p>Datos de <code>GET /api/noticias/agenda</code></p></div></div>
         <div id="agenda"></div>
+
+        <!-- Agregar un evento: POST /api/noticias/agenda. Solo con sesión -->
+        <div id="agenda-sin-sesion" hidden style="border-top:1px solid var(--borde);padding-top:14px;margin-top:12px">
+          <p class="meta">Inicia sesión para agregar eventos a la agenda.</p>
+          <a class="boton secundario" href="/login/" style="margin-top:8px;width:100%;justify-content:center">Ingresar</a>
+        </div>
+        <form id="formulario-agenda" class="formulario" hidden style="border-top:1px solid var(--borde);padding-top:14px">
+          <h4 style="font-size:14px">Agregar evento</h4>
+          <input class="campo" name="titulo" placeholder="Título del evento" maxlength="120" required>
+          <div class="fila">
+            <input class="campo" name="fecha" type="date" aria-label="Fecha" required>
+            <input class="campo" name="lugar" placeholder="Lugar (opcional)" maxlength="120">
+          </div>
+          <p class="error-formulario" id="error-agenda" role="alert" hidden></p>
+          <button class="boton secundario" type="submit" style="justify-content:center">Guardar evento</button>
+        </form>
       </aside>
     </div>
   </main>

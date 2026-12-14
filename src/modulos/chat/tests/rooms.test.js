@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
-  GENERAL, careerRoom, directRoom, canAccess, deliveryRooms, directPartner
+  GENERAL, careerRoom, directRoom, canAccess, deliveryRooms, directPartner, parseRoom
 } from '../shared/rooms.js'
 
 const ana = { id: 1, careerId: 10 }
@@ -39,7 +39,21 @@ test('un mensaje directo se entrega a la sala privada de cada participante', () 
   assert.deepEqual(deliveryRooms(GENERAL), [GENERAL])
 })
 
+test('una sala de carrera se entrega a su propia sala', () => {
+  const room = careerRoom(10)
+  assert.deepEqual(deliveryRooms(room), [room])
+})
+
 test('se obtiene el otro participante de un mensaje directo', () => {
   assert.equal(directPartner(directRoom(1, 2), 1), 2)
   assert.equal(directPartner(GENERAL, 1), null)
+})
+
+test('parseRoom rechaza o devuelve null en salas inválidas', () => {
+  assert.equal(parseRoom(null), null)
+  assert.equal(parseRoom(undefined), null)
+  assert.equal(parseRoom(''), null)
+  assert.equal(parseRoom('secreta'), null)
+  assert.equal(parseRoom('dm:1:1'), null)
+  assert.equal(parseRoom('career:abc'), null)
 })

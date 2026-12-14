@@ -3,7 +3,7 @@
     <div>
       <span class="autor"><%= publicacion.autor %></span>
       <span class="rol <%= publicacion.rol.toLowerCase() %>"><%= publicacion.rol %></span>
-      <div class="fecha"><%= new Date(publicacion.fechaCreacion).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' }) %></div>
+      <div class="fecha"><%= new Date(publicacion.creado_en).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' }) %></div>
     </div>
     <form class="formulario-eliminar" method="POST" action="/publicaciones/<%= publicacion.id %>/eliminar" data-autor="<%= publicacion.autor %>" hidden>
       <input type="hidden" name="autor" value="">

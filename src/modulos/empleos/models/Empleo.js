@@ -13,10 +13,11 @@ class Empleo {
     this.modalidad = modalidad || "presencial";   // presencial | remoto | hibrido
     this.salario = Number(salario) || 0;          // 0 = a convenir
     this.contacto = contacto || "";
-    this.fuente = fuente || "interna";             // "interna" o "jooble" (ofertas importadas)
+    this.fuente = fuente || "interna";            // "interna" o "jooble" (ofertas importadas)
+
     this.url = url || "";                         // enlace a la oferta original
-    this.fechaPublicacion = new Date().toISOString().slice(0, 10);
-    this.postulaciones = [];                      // estudiantes que se postularon
+    // La fecha de publicación la pone la base de datos (fecha_publicacion DEFAULT date('now'))
+    // y las postulaciones viven en su propia tabla (postulaciones).
   }
 
   // Devuelve la lista de errores; si está vacía, los datos son válidos.
@@ -30,6 +31,7 @@ class Empleo {
     }
 
     return errores;
+
   }
 }
 

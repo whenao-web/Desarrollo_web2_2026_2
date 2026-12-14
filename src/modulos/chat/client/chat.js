@@ -1,12 +1,12 @@
 // el cliente de socket.io lo sirve el mismo servidor, asi las versiones siempre coinciden
 import { io } from '/socket.io/socket.io.esm.min.js'
 import { GENERAL, careerRoom, directRoom } from './shared/rooms.js'
-import { getUser, logout } from './session.js'
+import { getUser, login, logout } from './session.js'
 import { renderMessage, renderConversationItem, renderEmpty } from './render.js'
 import { setupEmojiPicker } from './emoji-picker.js'
 
 const me = getUser()
-if (!me) location.replace('login.html')
+if (!me) login()
 else startChat()
 
 function startChat () {
@@ -122,8 +122,7 @@ function startChat () {
   // sesion vieja o usuario que ya no esta en el directorio
   socket.on('connect_error', (error) => {
     if (error.message === 'Usuario no válido') {
-      logout()
-      location.replace('login.html')
+      logout().then(login)
     }
   })
 
@@ -141,8 +140,7 @@ function startChat () {
   search.addEventListener('input', renderDirectory)
   $('back').addEventListener('click', () => { app.dataset.view = 'list' })
   $('logout').addEventListener('click', () => {
-    logout()
-    location.replace('login.html')
+    logout().then(login)
   })
 
   setupEmojiPicker({ button: $('emoji-button'), panel: $('emoji-panel'), input })

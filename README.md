@@ -60,7 +60,6 @@ public/                el front "Campus UTAP"
   css/campus.css       estilos de todas las páginas
   js/campus.js         barra, pie y pedir(): el fetch a la API
 scripts/seed-chat.mjs  importa un directorio de estudiantes al chat
-talleres/              talleres del curso
 .vscode/               snippets para codificar más rápido
 ```
 
@@ -76,12 +75,12 @@ Al abrir <http://localhost:3000> aparece el Campus UTAP, el front de la red soci
 | `/noticias.html` | `GET /api/publicaciones`, `GET /api/noticias/agenda` | 4 |
 | `/login/` | `POST /api/auth/login` | 5 |
 
-Cada grupo edita solo su página (`public/<módulo>.html` y `public/js/<módulo>.js`). El diseño se basa en el Campus UTAP del profesor Julián David Núñez Franco.
+Cada grupo edita solo su página (`public/<módulo>.html` y `public/js/<módulo>.js`). Cómo se conecta todo, de la página a la base de datos, y cómo se prueba: [docs/como-funciona.md](docs/como-funciona.md). El diseño se basa en el Campus UTAP del profesor Julián David Núñez Franco.
 
 ## Reglas para trabajar en el repositorio
 
 1. Cada grupo trabaja **solo dentro de su carpeta** `src/modulos/<su-modulo>`. Fuera de ella solo se toca una línea de `src/app.js` para montar el módulo.
-2. Todos trabajan en **este repositorio**, cada grupo en **su rama** (ver la tabla). Nadie sube directo a `main`: cada grupo abre un **pull request** de su rama a `main` y el docente lo integra al final de cada sesión.
+2. Todos trabajan en **este repositorio**, cada grupo en **su rama** (ver la tabla). `main` está protegida: nadie sube directo, ni siquiera el docente. Cada grupo abre un **pull request** de su rama a `main` y el docente lo integra al final de cada sesión. El docente trabaja en la rama `docente`.
 3. Cada integrante hace sus propios commits, con mensajes claros (`feat:`, `fix:`, `docs:`, `refactor:`).
 4. Nunca se suben `.env`, `node_modules`, claves ni datos reales de personas. Los ejemplos usan datos ficticios.
 5. Para errores se usa `ErrorHttp` y se deja que Express 5 los lleve al manejador central: no se escribe `res.status(404)` a mano en cada ruta.
@@ -124,8 +123,6 @@ El archivo `.vscode/utap.code-snippets` se activa solo al abrir la carpeta en VS
 | `utap-test` | prueba con `node:test` y el patrón AAA |
 | `utap-socket` | evento de socket.io que responde al cliente |
 
-El [paso a paso del módulo en vivo](docs/live-coding.md) muestra cómo armar un módulo completo con estos snippets y pasarlo a la base de datos.
+## Talleres y material de clase
 
-## Talleres
-
-- [Taller: la red social UTAP con base de datos](talleres/taller-base-de-datos.md) · [en PDF](docs/taller/taller-base-de-datos.pdf)
+Las diapositivas, los talleres y los paso a paso los entrega el docente en cada clase. No se guardan en este repositorio: aquí solo va el código de la red social.

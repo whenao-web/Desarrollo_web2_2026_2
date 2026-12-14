@@ -33,10 +33,9 @@ const MODULOS = [
   {
     id: 'login', grupo: 'Grupo 5', titulo: 'Autenticación', url: '/login/',
     texto: 'Activar la cuenta e iniciar sesión con clave cifrada.',
-    // Sin datos, el login responde 400. Si responde 404, la ruta aún no existe.
     revisar: async () => {
-      const r = await pedir('/api/auth/login', { method: 'POST', body: '{}' });
-      return r.status === 404 || r.status === 0 ? null : 'Listo';
+      const r = await pedir('/api/auth/estado');
+      return r.ok && r.datos?.listo === true ? 'Listo' : null;
     },
   },
 ];

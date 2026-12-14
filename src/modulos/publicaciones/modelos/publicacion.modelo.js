@@ -1,57 +1,77 @@
-// Modelo temporal: guarda en un archivo JSON.
-// Cuando haya base de datos real, solo se reescribe este archivo.
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
+// Modelo de publicaciones con la base de datos
 
-const RUTA_ARCHIVO = path.join(__dirname, '../datos/publicaciones.json');
+const db = require('../../../db');
 
-function leerPublicaciones() {
-  try {
-    return JSON.parse(fs.readFileSync(RUTA_ARCHIVO, 'utf8'));
-  } catch {
-    return [];
-  }
-}
+// La tabla se crea una sola vez, al cargar el archivo. Cada función espera a que exista.
+const tablaLista = db.execute(`CREATE TABLE IF NOT EXISTS publicaciones (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  titulo TEXT NOT NULL,
+  contenido TEXT NOT NULL,
+  imagen TEXT,
+  autor TEXT NOT NULL,
+  rol TEXT NOT NULL DEFAULT 'Estudiante',
+  creado_en TEXT NOT NULL DEFAULT (datetime('now'))
+)`);
 
-function guardarPublicaciones(lista) {
-  fs.writeFileSync(RUTA_ARCHIVO, JSON.stringify(lista, null, 2));
-}
-
-function listarPublicaciones() {
-  return leerPublicaciones().sort(
-    (a, b) => new Date(b.fechaCreacion) - new Date(a.fechaCreacion)
-  );
-}
-
-function buscarPublicacion(id) {
-  return leerPublicaciones().find((publicacion) => publicacion.id === id);
-}
-
-function crearPublicacion({ titulo, contenido, imagen, autor, rol }) {
-  const lista = leerPublicaciones();
-  const nuevaPublicacion = {
-    id: crypto.randomUUID(),
-    titulo,
-    contenido,
-    imagen: imagen || null,
-    autor,
-    rol,
-    fechaCreacion: new Date().toISOString()
+function aObjeto(fila) {
+  if (!fila) return undefined;
+  return {
+    id: fila.id,
+    titulo: fila.titulo,
+    contenido: fila.contenido,
+    imagen: fila.imagen,
+    autor: fila.autor,
+    rol: fila.rol,
+    creado_en: String(fila.creado_en).replace(' ', 'T') + 'Z',
   };
-  lista.push(nuevaPublicacion);
-  guardarPublicaciones(lista);
-  return nuevaPublicacion;
 }
 
-function eliminarPublicacion(id) {
-  const lista = leerPublicaciones();
-  guardarPublicaciones(lista.filter((publicacion) => publicacion.id !== id));
+// La publicacion mas nueva primero
+async function listarPublicaciones() {
+  await tablaLista;
+  const { rows } = await db.execute(
+    'SELECT * FROM publicaciones ORDER BY creado_en DESC, id DESC'
+  );
+  return rows.map(aObjeto);
+}
+
+async function buscarPublicacion(id) {
+  await tablaLista;
+  const { rows } = await db.execute({
+    sql: 'SELECT * FROM publicaciones WHERE id = ?',
+    args: [id],
+  });
+  return aObjeto(rows[0]);
+}
+
+async function crearPublicacion({ titulo, contenido, imagen = null, autor, rol }) {
+  await tablaLista;
+  const { rows } = await db.execute({
+    sql: `INSERT INTO publicaciones (titulo, contenido, imagen, autor, rol)
+          VALUES (?, ?, ?, ?, ?) RETURNING *`,
+    args: [titulo, contenido, imagen, autor, rol],
+  });
+  return aObjeto(rows[0]);
+}
+
+async function actualizarPublicacion(id, { titulo, contenido }) {
+  await tablaLista;
+  const { rows } = await db.execute({
+    sql: 'UPDATE publicaciones SET titulo = ?, contenido = ? WHERE id = ? RETURNING *',
+    args: [titulo, contenido, id],
+  });
+  return aObjeto(rows[0]);
+}
+
+async function eliminarPublicacion(id) {
+  await tablaLista;
+  await db.execute({ sql: 'DELETE FROM publicaciones WHERE id = ?', args: [id] });
 }
 
 module.exports = {
   listarPublicaciones,
   buscarPublicacion,
   crearPublicacion,
-  eliminarPublicacion
+  actualizarPublicacion,
+  eliminarPublicacion,
 };
